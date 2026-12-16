@@ -1,0 +1,35 @@
+  <div class="page">
+    <h2>Overview</h2>
+    @if (error()) { <p class="err" role="alert">{{ error() }} <button (click)="load()">Retry</button></p> }
+    <div class="kpis">
+      <div class="card kpi big">
+        <span class="muted">Live occupancy</span>
+        <strong>{{ live() ?? '…' }}</strong>
+        <small class="muted">People inside right now</small>
+      </div>
+      <div class="card kpi">
+        <span class="muted">Today's footfall</span>
+        <strong>{{ footfall() ?? '…' }}</strong>
+        <small [class.up]="footDelta() >= 0" [class.down]="footDelta() < 0">{{ delta(footDelta()) }} vs yesterday</small>
+      </div>
+      <div class="card kpi">
+        <span class="muted">Average dwell time</span>
+        <strong>{{ dwell() === null ? '…' : dwell() + ' min' }}</strong>
+        <small [class.up]="dwellDelta() >= 0" [class.down]="dwellDelta() < 0">{{ delta(dwellDelta()) }} vs yesterday</small>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card"><h3>Occupancy over time</h3>
+        <div class="ch"><app-chart [labels]="occLabels()" [datasets]="[{label:'Occupancy',data:occData(),color:'#0f8b8d',fill:true}]" /></div></div>
+      <div class="card"><h3>Gender split</h3>
+        <div class="ch"><app-chart type="doughnut" [labels]="['Male','Female']" [datasets]="[{label:'',data:[demo()?.male ?? 0, demo()?.female ?? 0],color:'#2b6cb0|#d4578a'}]" /></div></div>
+      <div class="card wide"><h3>Demographics over time</h3>
+        <div class="ch"><app-chart [labels]="demoLabels()" [datasets]="[{label:'Male',data:maleData(),color:'#2b6cb0'},{label:'Female',data:femaleData(),color:'#d4578a'}]" /></div></div>
+      <div class="card alerts"><h3>Live alerts</h3>
+        @if (!socket.alerts().length) { <p class="muted">No movement alerts yet. New entries and exits appear here as they happen.</p> }
+        <ul>@for (a of socket.alerts(); track a.id) {
+          <li [class]="a.severity"><b>{{ a.action }}</b> in {{ a.zone }}<small class="muted">{{ a.site }} · {{ a.at | date:'HH:mm:ss' }}</small></li>
+        }</ul></div>
+    </div>
+  </div>

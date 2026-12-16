@@ -1,0 +1,9 @@
+.page{padding:24px 28px;display:flex;flex-direction:column;gap:18px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:500}
+.in{color:var(--teal);font-weight:600}.err{color:var(--red)}
+.pager{display:flex;align-items:center;gap:10px;justify-content:flex-end;margin-top:14px}
+.pager span{margin-right:auto}
+.pager button{padding:7px 14px;border:1px solid var(--line);background:#fff;border-radius:8px}
+.pager button:disabled{opacity:.45;cursor:default}

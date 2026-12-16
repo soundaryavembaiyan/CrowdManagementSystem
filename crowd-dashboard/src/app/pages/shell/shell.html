@@ -1,0 +1,24 @@
+  <div class="layout">
+    <aside>
+      <div class="logo">Crowd<br>Management</div>
+      <nav>
+        <a routerLink="/overview" routerLinkActive="on">Overview</a>
+        <a routerLink="/entries" routerLinkActive="on">Crowd entries</a>
+      </nav>
+      <button class="out" (click)="auth.logout()">Sign out</button>
+    </aside>
+    <div class="main">
+      <header>
+        <span class="live" [class.off]="!socket.connected()"></span>
+        {{ socket.connected() ? 'Live feed connected' : 'Live feed offline' }}
+        <label class="site">Site
+          <select (change)="site.select($any($event.target).value)">
+            @for (s of site.sites(); track s.siteId) {
+              <option [value]="s.siteId" [selected]="s.siteId === site.selectedId()">{{ s.name }}{{ s.city ? ', ' + s.city : '' }}</option>
+            }
+          </select>
+        </label>
+      </header>
+      <router-outlet />
+    </div>
+  </div>
