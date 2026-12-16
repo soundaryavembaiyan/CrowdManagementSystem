@@ -1,35 +1,167 @@
-  <div class="page">
+<div class="page">
+  <div class="page-head">
     <h2>Overview</h2>
-    @if (error()) { <p class="err" role="alert">{{ error() }} <button (click)="load()">Retry</button></p> }
-    <div class="kpis">
-      <div class="card kpi big">
-        <span class="muted">Live occupancy</span>
-        <strong>{{ live() ?? '…' }}</strong>
-        <small class="muted">People inside right now</small>
+    <button type="button" class="date-btn" (click)="load()" title="Refresh today's data">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="18" rx="3" />
+        <line x1="16" y1="2" x2="16" y2="6" />
+        <line x1="8" y1="2" x2="8" y2="6" />
+        <line x1="3" y1="10" x2="21" y2="10" />
+      </svg>
+      <span>Today</span>
+    </button>
+  </div>
+
+  @if (error()) {
+    <p class="err" role="alert">{{ error() }} <button type="button" (click)="load()">Retry</button></p>
+  }
+
+  <section class="section">
+    <h3 class="section-title">Occupancy</h3>
+
+    <div class="occ-kpis">
+      <div class="card kpi-pair">
+        <div class="kpi-item">
+          <span class="kpi-label">Live Occupancy</span>
+          <strong class="kpi-val">{{ live() === null ? '—' : (live() | number) }}</strong>
+          <div class="kpi-trend" [class.up]="liveDelta() >= 0" [class.down]="liveDelta() < 0">
+            @if (liveDelta() >= 0) {
+              <svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="2 11 7 6 11 9 18 2" />
+                <polyline points="13 2 18 2 18 7" />
+              </svg>
+            } @else {
+              <svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="2 3 7 8 11 5 18 12" />
+                <polyline points="13 12 18 12 18 7" />
+              </svg>
+            }
+            <span>{{ abs(liveDelta()) }}% {{ liveDelta() >= 0 ? 'More than yesterday' : 'Less than yesterday' }}</span>
+          </div>
+        </div>
+
+        <div class="kpi-divider" aria-hidden="true"></div>
+
+        <div class="kpi-item">
+          <span class="kpi-label">Today's Footfall</span>
+          <strong class="kpi-val">{{ footfall() === null ? '—' : (footfall() | number) }}</strong>
+          <div class="kpi-trend" [class.up]="footDelta() >= 0" [class.down]="footDelta() < 0">
+            @if (footDelta() >= 0) {
+              <svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="2 11 7 6 11 9 18 2" />
+                <polyline points="13 2 18 2 18 7" />
+              </svg>
+            } @else {
+              <svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="2 3 7 8 11 5 18 12" />
+                <polyline points="13 12 18 12 18 7" />
+              </svg>
+            }
+            <span>{{ abs(footDelta()) }}% {{ footDelta() >= 0 ? 'More than yesterday' : 'Less than yesterday' }}</span>
+          </div>
+        </div>
       </div>
-      <div class="card kpi">
-        <span class="muted">Today's footfall</span>
-        <strong>{{ footfall() ?? '…' }}</strong>
-        <small [class.up]="footDelta() >= 0" [class.down]="footDelta() < 0">{{ delta(footDelta()) }} vs yesterday</small>
-      </div>
-      <div class="card kpi">
-        <span class="muted">Average dwell time</span>
-        <strong>{{ dwell() === null ? '…' : dwell() + ' min' }}</strong>
-        <small [class.up]="dwellDelta() >= 0" [class.down]="dwellDelta() < 0">{{ delta(dwellDelta()) }} vs yesterday</small>
+
+      <div class="card kpi-single">
+        <div class="kpi-item">
+          <span class="kpi-label">Avg Dwell Time</span>
+          <strong class="kpi-val">{{ formatDwell(dwell()) }}</strong>
+          <div class="kpi-trend" [class.up]="dwellDelta() >= 0" [class.down]="dwellDelta() < 0">
+            @if (dwellDelta() >= 0) {
+              <svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="2 11 7 6 11 9 18 2" />
+                <polyline points="13 2 18 2 18 7" />
+              </svg>
+            } @else {
+              <svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="2 3 7 8 11 5 18 12" />
+                <polyline points="13 12 18 12 18 7" />
+              </svg>
+            }
+            <span>{{ abs(dwellDelta()) }}% {{ dwellDelta() >= 0 ? 'More than yesterday' : 'Less than yesterday' }}</span>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="grid">
-      <div class="card"><h3>Occupancy over time</h3>
-        <div class="ch"><app-chart [labels]="occLabels()" [datasets]="[{label:'Occupancy',data:occData(),color:'#0f8b8d',fill:true}]" /></div></div>
-      <div class="card"><h3>Gender split</h3>
-        <div class="ch"><app-chart type="doughnut" [labels]="['Male','Female']" [datasets]="[{label:'',data:[demo()?.male ?? 0, demo()?.female ?? 0],color:'#2b6cb0|#d4578a'}]" /></div></div>
-      <div class="card wide"><h3>Demographics over time</h3>
-        <div class="ch"><app-chart [labels]="demoLabels()" [datasets]="[{label:'Male',data:maleData(),color:'#2b6cb0'},{label:'Female',data:femaleData(),color:'#d4578a'}]" /></div></div>
-      <div class="card alerts"><h3>Live alerts</h3>
-        @if (!socket.alerts().length) { <p class="muted">No movement alerts yet. New entries and exits appear here as they happen.</p> }
-        <ul>@for (a of socket.alerts(); track a.id) {
-          <li [class]="a.severity"><b>{{ a.action }}</b> in {{ a.zone }}<small class="muted">{{ a.site }} · {{ a.at | date:'HH:mm:ss' }}</small></li>
-        }</ul></div>
+    <div class="card chart-card">
+      <div class="card-head">
+        <h4>Overall Occupancy</h4>
+        <div class="legend">
+          <span class="legend-item"><i class="dot occ"></i>Occupancy</span>
+        </div>
+      </div>
+      <div class="ch-line">
+        <app-chart
+          [labels]="occLabels()"
+          [datasets]="[{ label: 'Occupancy', data: occData(), color: '#5c9895', fill: true }]"
+          xLabel="Time"
+          yLabel="Count"
+          [showLiveMarker]="true"
+        />
+      </div>
     </div>
-  </div>
+  </section>
+
+  <section class="section">
+    <h3 class="section-title">Demographics</h3>
+
+    <div class="demo-grid">
+      <div class="card demo-donut-card">
+        <div class="card-head">
+          <h4>Chart of Demographics</h4>
+        </div>
+
+        <div class="donut-wrap">
+          <app-chart
+            type="doughnut"
+            [labels]="['Male', 'Female']"
+            [datasets]="[{ label: '', data: [demo()?.male ?? 0, demo()?.female ?? 0], color: '#78a7a5|#b5dedc' }]"
+          />
+          <div class="donut-center">
+            <span>Total Crowd</span>
+            <strong>100%</strong>
+          </div>
+        </div>
+
+        <div class="donut-legend">
+          <div class="gender-row">
+            <svg class="person male" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="12" cy="5.5" r="2.5" />
+              <path d="M9.5 9.5a2 2 0 0 0-2 2v4.5h2V21h5v-5h2v-4.5a2 2 0 0 0-2-2h-5z" />
+            </svg>
+            <span><strong>{{ malePct() }}%</strong> Males</span>
+          </div>
+          <div class="gender-row">
+            <svg class="person female" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="12" cy="5.5" r="2.5" />
+              <path d="M9.5 9.5a2 2 0 0 0-1.9 1.4L6.2 16h3.3v5h5v-5h3.3l-1.4-5.1a2 2 0 0 0-1.9-1.4h-5z" />
+            </svg>
+            <span><strong>{{ femalePct() }}%</strong> Females</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card chart-card">
+        <div class="card-head">
+          <h4>Demographics Analysis</h4>
+          <div class="legend">
+            <span class="legend-item"><i class="dot male"></i>Male</span>
+            <span class="legend-item"><i class="dot female"></i>Female</span>
+          </div>
+        </div>
+        <div class="ch-demo">
+          <app-chart
+            [labels]="demoLabels()"
+            [datasets]="[
+              { label: 'Male', data: maleData(), color: '#78a7a5', fill: true },
+              { label: 'Female', data: femaleData(), color: '#b5dedc', fill: true }
+            ]"
+            xLabel="Time"
+            yLabel="Count"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

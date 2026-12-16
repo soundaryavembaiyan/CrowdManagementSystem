@@ -1,0 +1,71 @@
+/* src/styles.css */
+:root {
+  --ink: #0b2c2c;
+  --ink2: #12423f;
+  --ink-grad-top: #072626;
+  --ink-grad-mid: #0c3937;
+  --ink-grad-bot: #114742;
+  --paper: #f7f8fa;
+  --card: #ffffff;
+  --line: #e5e7eb;
+  --line-soft: #eef0f3;
+  --text: #111827;
+  --text-2: #374151;
+  --muted: #6b7280;
+  --teal: #0d9488;
+  --teal-dark: #0f766e;
+  --chart-male: #78a7a5;
+  --chart-female: #b5dedc;
+  --chart-occ: #5c9895;
+  --up: #10b981;
+  --down: #ef4444;
+  --red: #dc2626;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+body {
+  font-family:
+    "Figtree",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  background: var(--paper);
+  color: var(--text);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+}
+.muted {
+  color: var(--muted);
+}
+
+/* angular:styles/global:styles */
+/*# sourceMappingURL=styles.css.map */

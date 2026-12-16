@@ -1,5 +1,5 @@
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
-import { DatePipe } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
 import { forkJoin } from 'rxjs';
 import { AnalyticsService, DemoPoint, Demographics, Point } from '../../core/analytics.service';
 import { SocketService } from '../../core/socket.service';
@@ -8,7 +8,7 @@ import { ChartComponent } from '../../shared/chart';
 
 @Component({
   selector: 'app-overview',
-  imports: [ChartComponent, DatePipe],
+  imports: [ChartComponent, DecimalPipe],
   templateUrl: './overview.html',
   styleUrl: './overview.scss'
 })
@@ -17,41 +17,93 @@ export class OverviewComponent {
   socket = inject(SocketService);
   private site = inject(SiteService);
 
-  footfall = signal<number | null>(null); footPrev = signal(0);
-  dwell = signal<number | null>(null); dwellPrev = signal(0);
-  occ = signal<Point[]>([]); demo = signal<Demographics | null>(null);
+  footfall = signal<number | null>(null);
+  footPrev = signal(0);
+  dwell = signal<number | null>(null);
+  dwellPrev = signal(0);
+  occ = signal<Point[]>([]);
+  occPrevLast = signal(0);
+  demo = signal<Demographics | null>(null);
   error = signal('');
   private snapshot = signal<number | null>(null);
 
   live = computed(() => this.socket.liveOccupancy() ?? this.snapshot());
+  liveDelta = computed(() => pct(this.live(), this.occPrevLast()));
   footDelta = computed(() => pct(this.footfall(), this.footPrev()));
   dwellDelta = computed(() => pct(this.dwell(), this.dwellPrev()));
+
   occLabels = computed(() => this.occ().map(p => hour(p.t, this.site.selected()?.timezone)));
   occData = computed(() => this.occ().map(p => p.v));
+
   demoSeries = computed<DemoPoint[]>(() => this.demo()?.series ?? []);
   demoLabels = computed(() => this.demoSeries().map(p => hour(p.t, this.site.selected()?.timezone)));
   maleData = computed(() => this.demoSeries().map(p => p.male));
   femaleData = computed(() => this.demoSeries().map(p => p.female));
 
-  constructor() { effect(() => { if (this.site.selectedId()) untracked(() => this.load()); }); }
+  malePct = computed(() => {
+    const m = this.demo()?.male ?? 0;
+    const f = this.demo()?.female ?? 0;
+    const total = m + f;
+    return total ? Math.round((m / total) * 100) : 0;
+  });
 
-  delta(n: number) { return `${n >= 0 ? '▲' : '▼'} ${Math.abs(n)}%`; }
+  femalePct = computed(() => {
+    const m = this.demo()?.male ?? 0;
+    const f = this.demo()?.female ?? 0;
+    const total = m + f;
+    return total ? 100 - this.malePct() : 0;
+  });
+
+  constructor() {
+    effect(() => {
+      if (this.site.selectedId()) untracked(() => this.load());
+    });
+  }
+
+  abs(n: number) {
+    return Math.abs(n);
+  }
+
+  formatDwell(min: number | null): string {
+    if (min === null) return '—';
+    const totalSec = Math.max(0, Math.round(min * 60));
+    const m = Math.floor(totalSec / 60);
+    const s = totalSec % 60;
+    return `${String(m).padStart(2, '0')}min ${String(s).padStart(2, '0')}sec`;
+  }
 
   load() {
     this.error.set('');
-    const t = this.api.today(), y = this.api.yesterday();
+    const t = this.api.today();
+    const y = this.api.yesterday();
     forkJoin({
-      f: this.api.footfall(t), fp: this.api.footfall(y), d: this.api.dwell(t), dp: this.api.dwell(y),
-      o: this.api.occupancy(t), g: this.api.demographics(t)
+      f: this.api.footfall(t),
+      fp: this.api.footfall(y),
+      d: this.api.dwell(t),
+      dp: this.api.dwell(y),
+      o: this.api.occupancy(t),
+      op: this.api.occupancy(y),
+      g: this.api.demographics(t)
     }).subscribe({
       next: r => {
-        this.footfall.set(r.f); this.footPrev.set(r.fp); this.dwell.set(r.d); this.dwellPrev.set(r.dp);
-        this.occ.set(r.o); this.demo.set(r.g);
-        const last = r.o.at(-1); if (last) this.snapshot.set(last.v);
+        this.footfall.set(r.f);
+        this.footPrev.set(r.fp);
+        this.dwell.set(r.d);
+        this.dwellPrev.set(r.dp);
+        this.occ.set(r.o);
+        this.occPrevLast.set(r.op.at(-1)?.v ?? 0);
+        this.demo.set(r.g);
+        const last = r.o.at(-1);
+        if (last) this.snapshot.set(last.v);
       },
-      error: e => { console.log('API error', e.url, e.status, e.error); this.error.set('Could not load analytics: ' + JSON.stringify(e.error)); }
+      error: e => {
+        console.log('API error', e.url, e.status, e.error);
+        this.error.set('Could not load analytics.');
+      }
     });
   }
 }
+
 const pct = (a: number | null, b: number) => (a === null || !b ? 0 : Math.round(((a - b) / b) * 100));
-const hour = (t: number, timeZone?: string) => new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', timeZone });
+const hour = (t: number, timeZone?: string) =>
+  new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone });

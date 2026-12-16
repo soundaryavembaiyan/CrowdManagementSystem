@@ -77,7 +77,7 @@ export class AnalyticsService {
 
   entries(r: Range, page: number, limit: number): Observable<EntriesPage> {
     if (USE_MOCK) return of(mockEntries(page, limit)).pipe(delay(300));
-    return this.post('entry-exit', { ...r, page, limit }).pipe(map(x => ({
+    return this.post('entry-exit', { ...r, pageNumber: page, pageSize: limit }).pipe(map(x => ({
       rows: list(x).map((e: any): Entry => {
         const entry = toMs(e.entryTime ?? e.entry ?? e.entryUtc ?? e.inTime);
         const exit = toMs(e.exitTime ?? e.exit ?? e.exitUtc ?? e.outTime);
@@ -88,7 +88,7 @@ export class AnalyticsService {
           dwell: typeof dw === 'number' ? dw : entry && exit ? Math.round((exit - entry) / 60000) : null
         };
       }),
-      total: x?.total ?? x?.totalCount ?? x?.pagination?.total ?? list(x).length
+      total: x?.totalRecords ?? x?.total ?? x?.totalCount ?? x?.pagination?.total ?? list(x).length
     })));
   }
 }

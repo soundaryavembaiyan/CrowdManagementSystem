@@ -1,20 +1,93 @@
-  <main class="page">
-    <section class="brand">
-      <h1>Crowd Management System</h1>
-      <p>Live occupancy, footfall and dwell time for every venue you run.</p>
+<main class="login-page">
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <div class="login-container">
+    <section class="hero-copy">
+      <h1>
+        <span class="sub">Welcome to the</span>
+        <span class="main">Crowd Management System</span>
+      </h1>
     </section>
-    <section class="panel">
-      <form class="card" (ngSubmit)="submit()" #f="ngForm" novalidate>
-        <h2>Welcome to the Crowd Management System</h2>
-        <label for="email">Email or login ID</label>
-        <input id="email" name="email" type="text" autocomplete="username" [(ngModel)]="email" required>
-        <label for="pw">Password</label>
-        <div class="pw">
-          <input id="pw" name="pw" [type]="show() ? 'text' : 'password'" autocomplete="current-password" [(ngModel)]="password" required>
-          <button type="button" (click)="show.set(!show())" [attr.aria-label]="show() ? 'Hide password' : 'Show password'">{{ show() ? 'Hide' : 'Show' }}</button>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="card-header">
+          <svg class="mesh" viewBox="0 0 380 112" fill="none" aria-hidden="true" preserveAspectRatio="none">
+            <path d="M210 112L265 48L335 76L380 28M265 48L240 0M335 76L370 112M265 48L310 112M210 112L290 15L380 56" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+            <circle cx="265" cy="48" r="2" fill="rgba(255,255,255,0.18)" />
+            <circle cx="335" cy="76" r="2" fill="rgba(255,255,255,0.18)" />
+          </svg>
+          <div class="brand-logo">
+            <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M16 3C9.373 3 4 8.02 4 14.21c0 3.07 1.325 5.85 3.475 7.875L7 28l5.19-2.85c1.21.33 2.49.51 3.81.51 6.627 0 12-5.02 12-11.45C28 8.02 22.627 3 16 3Z" fill="#ffffff" />
+              <path d="M11.2 14.3a5.2 5.2 0 0 1 7.6-4.6M13.2 16.5a2.8 2.8 0 0 1 4.1-2.5" stroke="#0d4441" stroke-width="2.1" stroke-linecap="round" />
+              <circle cx="15.8" cy="18.2" r="1.4" fill="#0d4441" />
+            </svg>
+            <span class="wordmark">kloudspot</span>
+          </div>
         </div>
-        @if (error()) { <p class="err" role="alert">{{ error() }}</p> }
-        <button class="go" type="submit" [disabled]="busy()">{{ busy() ? 'Signing in…' : 'Sign in' }}</button>
-      </form>
+
+        <form class="card-body" (ngSubmit)="submit()" #f="ngForm" novalidate>
+          <div class="field">
+            <label for="email">Log In <span class="req">*</span></label>
+            <input
+              id="email"
+              name="email"
+              type="text"
+              autocomplete="username"
+              placeholder="Enter email or login ID"
+              [(ngModel)]="email"
+              required
+            />
+          </div>
+
+          <div class="field pw">
+            <label for="pw">Password <span class="req">*</span></label>
+            <input
+              #pwInput
+              id="pw"
+              name="pw"
+              [type]="show() ? 'text' : 'password'"
+              autocomplete="current-password"
+              placeholder="Enter password"
+              [(ngModel)]="password"
+              required
+            />
+            <button
+              type="button"
+              class="eye-btn"
+              (mousedown)="$event.preventDefault()"
+              (click)="toggleShow(pwInput)"
+              [attr.aria-pressed]="show()"
+              [attr.aria-label]="show() ? 'Hide password' : 'Show password'"
+            >
+              @if (show()) {
+                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              } @else {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-5 0-9.27-3.11-11-8 1.02-2.86 2.91-5.22 5.3-6.67" />
+                  <path d="M9.9 4.24A10.94 10.94 0 0 1 12 4c5 0 9.27 3.11 11 8a11.05 11.05 0 0 1-4.16 5.56" />
+                  <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+                  <path d="M1 1l22 22" />
+                </svg>
+
+               
+              }
+            </button>
+          </div>
+
+          @if (error()) {
+            <p class="err" role="alert">{{ error() }}</p>
+          }
+
+          <button class="submit-btn" type="submit" [disabled]="busy()">
+            {{ busy() ? 'Logging in…' : 'Login' }}
+          </button>
+        </form>
+      </div>
     </section>
-  </main>
+  </div>
+</main>

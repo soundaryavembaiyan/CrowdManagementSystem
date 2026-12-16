@@ -15,6 +15,18 @@ export class LoginComponent {
   email = ''; password = '';
   show = signal(false); busy = signal(false); error = signal('');
 
+  toggleShow(input: HTMLInputElement) {
+    const start = input.selectionStart;
+    const end = input.selectionEnd;
+    this.show.set(!this.show());
+    queueMicrotask(() => {
+      input.focus();
+      if (start !== null && end !== null) {
+        try { input.setSelectionRange(start, end); } catch {}
+      }
+    });
+  }
+
   submit() {
     if (!this.email || !this.password) { this.error.set('Enter your email and password.'); return; }
     this.busy.set(true); this.error.set('');

@@ -1,24 +1,165 @@
-  <div class="layout">
-    <aside>
-      <div class="logo">Crowd<br>Management</div>
-      <nav>
-        <a routerLink="/overview" routerLinkActive="on">Overview</a>
-        <a routerLink="/entries" routerLinkActive="on">Crowd entries</a>
-      </nav>
-      <button class="out" (click)="auth.logout()">Sign out</button>
-    </aside>
-    <div class="main">
-      <header>
-        <span class="live" [class.off]="!socket.connected()"></span>
-        {{ socket.connected() ? 'Live feed connected' : 'Live feed offline' }}
-        <label class="site">Site
-          <select (change)="site.select($any($event.target).value)">
+<div class="layout" [class.collapsed]="collapsed()" [class.mobile-open]="mobileOpen()">
+  @if (mobileOpen()) {
+    <div class="backdrop" (click)="closeMobile()" aria-hidden="true"></div>
+  }
+
+  <aside class="sidebar">
+    <svg class="sidebar-mesh" viewBox="0 0 220 420" fill="none" aria-hidden="true" preserveAspectRatio="none">
+      <path d="M-10 310L68 230L148 275L230 190M68 230L30 140M148 275L190 420M68 230L95 380L195 340M-10 385L95 380M148 275L225 265M30 140L135 160L148 275" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+      <circle cx="68" cy="230" r="2.2" fill="rgba(255,255,255,0.14)" />
+      <circle cx="148" cy="275" r="2.2" fill="rgba(255,255,255,0.14)" />
+      <circle cx="95" cy="380" r="2.2" fill="rgba(255,255,255,0.14)" />
+    </svg>
+
+    <div class="sidebar-top">
+      <div class="brand-logo" [class.hidden-label]="collapsed()">
+        <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 3C9.373 3 4 8.02 4 14.21c0 3.07 1.325 5.85 3.475 7.875L7 28l5.19-2.85c1.21.33 2.49.51 3.81.51 6.627 0 12-5.02 12-11.45C28 8.02 22.627 3 16 3Z" fill="#ffffff" />
+          <path d="M11.2 14.3a5.2 5.2 0 0 1 7.6-4.6M13.2 16.5a2.8 2.8 0 0 1 4.1-2.5" stroke="#0b3634" stroke-width="2.1" stroke-linecap="round" />
+          <circle cx="15.8" cy="18.2" r="1.4" fill="#0b3634" />
+        </svg>
+        <span class="wordmark">kloudspot</span>
+      </div>
+
+      <button
+        type="button"
+        class="menu-btn"
+        (click)="toggleSidebar()"
+        aria-label="Toggle navigation"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="nav-list" aria-label="Main navigation">
+      <a routerLink="/overview" routerLinkActive="on" (click)="closeMobile()">
+        <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+        </svg>
+        <span class="nav-text">Overview</span>
+      </a>
+
+      <a routerLink="/entries" routerLinkActive="on" (click)="closeMobile()">
+        <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <path d="M9 15l6-6M11 9h4v4M9 11v4h4" />
+        </svg>
+        <span class="nav-text">Crowd Entries</span>
+      </a>
+    </nav>
+
+    <button type="button" class="logout-btn" (click)="auth.logout()">
+      <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2v10" />
+        <path d="M18.36 6.64a9 9 0 1 1-12.73 0" />
+      </svg>
+      <span class="nav-text">Logout</span>
+    </button>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          (click)="toggleSidebar()"
+          aria-label="Open menu"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+
+        <span class="app-title">Crowd Solutions</span>
+        <span class="divider" aria-hidden="true"></span>
+
+        <label class="site-select">
+          <svg class="pin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z" />
+            <circle cx="12" cy="10" r="2.2" />
+          </svg>
+          <select aria-label="Select site" (change)="site.select($any($event.target).value)">
             @for (s of site.sites(); track s.siteId) {
-              <option [value]="s.siteId" [selected]="s.siteId === site.selectedId()">{{ s.name }}{{ s.city ? ', ' + s.city : '' }}</option>
+              <option [value]="s.siteId" [selected]="s.siteId === site.selectedId()">
+                {{ s.name }}
+              </option>
+            } @empty {
+              <option value="">Loading sites…</option>
             }
           </select>
+          <svg class="chev-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
         </label>
-      </header>
+      </div>
+
+      <div class="topbar-right">
+        <div class="lang-pill" role="group" aria-label="Language">
+          <button type="button" [class.active]="lang() === 'en'" (click)="lang.set('en')">En</button>
+          <button type="button" [class.active]="lang() === 'ar'" (click)="lang.set('ar')">ع</button>
+        </div>
+
+        <div class="bell-wrap">
+          <button
+            type="button"
+            class="bell-btn"
+            (click)="alertsOpen.set(!alertsOpen())"
+            aria-label="Live alerts"
+            [attr.aria-expanded]="alertsOpen()"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+            <span class="dot" [class.live-ok]="socket.connected()"></span>
+          </button>
+
+          @if (alertsOpen()) {
+            <div class="alerts-popover" role="dialog" aria-label="Live feed alerts">
+              <div class="pop-head">
+                <span>Live Feed</span>
+                <span class="feed-status" [class.off]="!socket.connected()">
+                  <i></i>{{ socket.connected() ? 'Connected' : 'Offline' }}
+                </span>
+              </div>
+              @if (!socket.alerts().length) {
+                <p class="pop-empty">No movement alerts yet.</p>
+              } @else {
+                <ul class="pop-list">
+                  @for (a of socket.alerts().slice(0, 8); track a.id) {
+                    <li [class]="a.severity">
+                      <strong>{{ a.action }}</strong> in {{ a.zone }}
+                      <small>{{ a.site }} · {{ a.at | date:'HH:mm:ss' }}</small>
+                    </li>
+                  }
+                </ul>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="avatar" title="Account">
+          @if (!avatarError()) {
+            <img src="/images/user-avatar.jpg" alt="User avatar" (error)="avatarError.set(true)" />
+          } @else {
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="12" cy="8.5" r="3.5" />
+              <path d="M5.5 19.5c0-3.2 2.9-5.5 6.5-5.5s6.5 2.3 6.5 5.5" />
+            </svg>
+          }
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
       <router-outlet />
     </div>
   </div>
+</div>
