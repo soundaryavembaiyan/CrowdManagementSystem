@@ -34,8 +34,8 @@ var routes = [
     loadComponent: () => import("./chunk-YQWFXEFE.js").then((m) => m.ShellComponent),
     children: [
       { path: "", pathMatch: "full", redirectTo: "overview" },
-      { path: "overview", loadComponent: () => import("./chunk-ZTJJUVUE.js").then((m) => m.OverviewComponent) },
-      { path: "entries", loadComponent: () => import("./chunk-RI24PBW3.js").then((m) => m.EntriesComponent) }
+      { path: "overview", loadComponent: () => import("./chunk-V6NTYP7Q.js").then((m) => m.OverviewComponent) },
+      { path: "entries", loadComponent: () => import("./chunk-PCSFPSAH.js").then((m) => m.EntriesComponent) }
     ]
   },
   { path: "**", redirectTo: "" }

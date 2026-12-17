@@ -4,7 +4,7 @@ import {
 import "./chunk-4G2IIR6P.js";
 import {
   AnalyticsService
-} from "./chunk-UMRYGIDG.js";
+} from "./chunk-BKGOI32I.js";
 import {
   NgxSpinnerComponent,
   NgxSpinnerService
@@ -15640,7 +15640,7 @@ var OverviewComponent = class _OverviewComponent {
   constructor() {
     effect(() => {
       if (this.site.selected())
-        untracked(() => this.load());
+        untracked(() => this.load(true));
     });
   }
   abs(n) {
@@ -15658,21 +15658,28 @@ var OverviewComponent = class _OverviewComponent {
     this.loadSub?.unsubscribe();
     this.spinner.hide("overviewSpinner");
   }
-  load() {
+  load(force = false) {
+    if (!force && this.loading())
+      return;
+    const siteId = this.site.selectedId();
+    if (!siteId)
+      return;
     const seq = ++this.reqSeq;
     this.loadSub?.unsubscribe();
     this.loading.set(true);
     this.error.set("");
     this.spinner.show("overviewSpinner");
     const t = this.api.today();
+    const cacheKey = `${siteId}:${t.fromUtc}`;
+    const cached = this.api.getYesterdayCache(cacheKey);
     const y = this.api.yesterday();
     this.loadSub = forkJoin({
       f: this.api.footfall(t),
-      fp: this.api.footfall(y).pipe(catchError(() => of(0))),
+      fp: cached ? of(cached.fp) : this.api.footfall(y).pipe(catchError(() => of(0))),
       d: this.api.dwell(t),
-      dp: this.api.dwell(y).pipe(catchError(() => of(0))),
+      dp: cached ? of(cached.dp) : this.api.dwell(y).pipe(catchError(() => of(0))),
       o: this.api.occupancy(t),
-      op: this.api.occupancy(y).pipe(catchError(() => of([]))),
+      opLast: cached ? of(cached.opLast) : this.api.occupancy(y).pipe(catchError(() => of([]))),
       g: this.api.demographics(t)
     }).pipe(finalize(() => {
       if (this.reqSeq === seq) {
@@ -15681,12 +15688,16 @@ var OverviewComponent = class _OverviewComponent {
       }
     })).subscribe({
       next: (r) => {
+        const opLast = typeof r.opLast === "number" ? r.opLast : r.opLast.at(-1)?.v ?? 0;
+        if (!cached) {
+          this.api.setYesterdayCache(cacheKey, { fp: r.fp, dp: r.dp, opLast });
+        }
         this.footfall.set(r.f);
         this.footPrev.set(r.fp);
         this.dwell.set(r.d);
         this.dwellPrev.set(r.dp);
         this.occ.set(r.o);
-        this.occPrevLast.set(r.op.at(-1)?.v ?? 0);
+        this.occPrevLast.set(opLast);
         this.demo.set(r.g);
         const last = r.o.at(-1);
         this.snapshot.set(last ? Math.round(last.v) : null);
@@ -15699,7 +15710,7 @@ var OverviewComponent = class _OverviewComponent {
   static \u0275fac = function OverviewComponent_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _OverviewComponent)();
   };
-  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _OverviewComponent, selectors: [["app-overview"]], decls: 108, vars: 35, consts: [[1, "page"], ["name", "overviewSpinner", "bdColor", "rgba(0, 0, 0, 0.72)", "size", "medium", "color", "#ffffff", "type", "ball-spin-clockwise", 3, "fullScreen"], [1, "spinner-label"], [1, "page-head"], ["type", "button", "title", "Refresh today's data", 1, "date-btn", 3, "click"], ["viewBox", "0 0 24 24", "fill", "none", "stroke", "currentColor", "stroke-width", "1.8", "stroke-linecap", "round", "stroke-linejoin", "round", "aria-hidden", "true"], ["x", "3", "y", "4", "width", "18", "height", "18", "rx", "3"], ["x1", "16", "y1", "2", "x2", "16", "y2", "6"], ["x1", "8", "y1", "2", "x2", "8", "y2", "6"], ["x1", "3", "y1", "10", "x2", "21", "y2", "10"], ["role", "alert", 1, "err"], [1, "section"], [1, "section-title"], [1, "occ-kpis"], [1, "card", "kpi-pair"], [1, "kpi-item"], [1, "kpi-label"], [1, "kpi-val"], [1, "kpi-trend"], ["viewBox", "0 0 20 14", "fill", "none", "stroke", "currentColor", "stroke-width", "1.8", "stroke-linecap", "round", "stroke-linejoin", "round", "aria-hidden", "true"], ["aria-hidden", "true", 1, "kpi-divider"], [1, "card", "kpi-single"], [1, "card", "chart-card"], [1, "card-head"], [1, "legend"], [1, "legend-item"], [1, "dot", "occ"], [1, "ch-line"], [1, "empty-box"], ["xLabel", "Time", "yLabel", "Count", 3, "labels", "datasets", "showLiveMarker"], [1, "demo-grid"], [1, "card", "demo-donut-card"], [1, "donut-wrap"], [1, "donut-legend"], [1, "gender-row"], ["viewBox", "0 0 24 24", "fill", "currentColor", "aria-hidden", "true", 1, "person", "male"], ["cx", "12", "cy", "5.5", "r", "2.5"], ["d", "M9.5 9.5a2 2 0 0 0-2 2v4.5h2V21h5v-5h2v-4.5a2 2 0 0 0-2-2h-5z"], ["viewBox", "0 0 24 24", "fill", "currentColor", "aria-hidden", "true", 1, "person", "female"], ["d", "M9.5 9.5a2 2 0 0 0-1.9 1.4L6.2 16h3.3v5h5v-5h3.3l-1.4-5.1a2 2 0 0 0-1.9-1.4h-5z"], [1, "dot", "male"], [1, "dot", "female"], [1, "ch-demo"], ["xLabel", "Time", "yLabel", "Count", 3, "labels", "datasets"], ["type", "button", 3, "click"], ["points", "2 11 7 6 11 9 18 2"], ["points", "13 2 18 2 18 7"], ["points", "2 3 7 8 11 5 18 12"], ["points", "13 12 18 12 18 7"], ["viewBox", "0 0 24 24", "fill", "none", "stroke", "currentColor", "stroke-width", "1.6", "stroke-linecap", "round", "stroke-linejoin", "round", "aria-hidden", "true"], ["d", "M3 3v18h18"], ["d", "M7 15l4-4 4 2 5-6"], ["cx", "12", "cy", "12", "r", "9"], ["d", "M12 3v9l6 3"], ["type", "doughnut", 3, "labels", "datasets"], [1, "donut-center"], ["d", "M7 14l4-3 4 2 5-5"]], template: function OverviewComponent_Template(rf, ctx) {
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _OverviewComponent, selectors: [["app-overview"]], decls: 108, vars: 36, consts: [[1, "page"], ["name", "overviewSpinner", "bdColor", "rgba(0, 0, 0, 0.72)", "size", "medium", "color", "#ffffff", "type", "ball-spin-clockwise", 3, "fullScreen"], [1, "spinner-label"], [1, "page-head"], ["type", "button", "title", "Refresh today's data", 1, "date-btn", 3, "click", "disabled"], ["viewBox", "0 0 24 24", "fill", "none", "stroke", "currentColor", "stroke-width", "1.8", "stroke-linecap", "round", "stroke-linejoin", "round", "aria-hidden", "true"], ["x", "3", "y", "4", "width", "18", "height", "18", "rx", "3"], ["x1", "16", "y1", "2", "x2", "16", "y2", "6"], ["x1", "8", "y1", "2", "x2", "8", "y2", "6"], ["x1", "3", "y1", "10", "x2", "21", "y2", "10"], ["role", "alert", 1, "err"], [1, "section"], [1, "section-title"], [1, "occ-kpis"], [1, "card", "kpi-pair"], [1, "kpi-item"], [1, "kpi-label"], [1, "kpi-val"], [1, "kpi-trend"], ["viewBox", "0 0 20 14", "fill", "none", "stroke", "currentColor", "stroke-width", "1.8", "stroke-linecap", "round", "stroke-linejoin", "round", "aria-hidden", "true"], ["aria-hidden", "true", 1, "kpi-divider"], [1, "card", "kpi-single"], [1, "card", "chart-card"], [1, "card-head"], [1, "legend"], [1, "legend-item"], [1, "dot", "occ"], [1, "ch-line"], [1, "empty-box"], ["xLabel", "Time", "yLabel", "Count", 3, "labels", "datasets", "showLiveMarker"], [1, "demo-grid"], [1, "card", "demo-donut-card"], [1, "donut-wrap"], [1, "donut-legend"], [1, "gender-row"], ["viewBox", "0 0 24 24", "fill", "currentColor", "aria-hidden", "true", 1, "person", "male"], ["cx", "12", "cy", "5.5", "r", "2.5"], ["d", "M9.5 9.5a2 2 0 0 0-2 2v4.5h2V21h5v-5h2v-4.5a2 2 0 0 0-2-2h-5z"], ["viewBox", "0 0 24 24", "fill", "currentColor", "aria-hidden", "true", 1, "person", "female"], ["d", "M9.5 9.5a2 2 0 0 0-1.9 1.4L6.2 16h3.3v5h5v-5h3.3l-1.4-5.1a2 2 0 0 0-1.9-1.4h-5z"], [1, "dot", "male"], [1, "dot", "female"], [1, "ch-demo"], ["xLabel", "Time", "yLabel", "Count", 3, "labels", "datasets"], ["type", "button", 3, "click"], ["points", "2 11 7 6 11 9 18 2"], ["points", "13 2 18 2 18 7"], ["points", "2 3 7 8 11 5 18 12"], ["points", "13 12 18 12 18 7"], ["viewBox", "0 0 24 24", "fill", "none", "stroke", "currentColor", "stroke-width", "1.6", "stroke-linecap", "round", "stroke-linejoin", "round", "aria-hidden", "true"], ["d", "M3 3v18h18"], ["d", "M7 15l4-4 4 2 5-6"], ["cx", "12", "cy", "12", "r", "9"], ["d", "M12 3v9l6 3"], ["type", "doughnut", 3, "labels", "datasets"], [1, "donut-center"], ["d", "M7 14l4-3 4 2 5-5"]], template: function OverviewComponent_Template(rf, ctx) {
     if (rf & 1) {
       \u0275\u0275elementStart(0, "div", 0)(1, "ngx-spinner", 1)(2, "p", 2);
       \u0275\u0275text(3, "Loading...");
@@ -15818,10 +15829,12 @@ var OverviewComponent = class _OverviewComponent {
     if (rf & 2) {
       \u0275\u0275advance();
       \u0275\u0275property("fullScreen", true);
-      \u0275\u0275advance(14);
+      \u0275\u0275advance(6);
+      \u0275\u0275property("disabled", ctx.loading());
+      \u0275\u0275advance(8);
       \u0275\u0275conditional(ctx.error() ? 15 : -1);
       \u0275\u0275advance(10);
-      \u0275\u0275textInterpolate(ctx.live() === null ? "\u2014" : \u0275\u0275pipeBind1(26, 31, ctx.live()));
+      \u0275\u0275textInterpolate(ctx.live() === null ? "\u2014" : \u0275\u0275pipeBind1(26, 32, ctx.live()));
       \u0275\u0275advance(2);
       \u0275\u0275classProp("up", ctx.liveDelta() >= 0)("down", ctx.liveDelta() < 0);
       \u0275\u0275advance();
@@ -15829,7 +15842,7 @@ var OverviewComponent = class _OverviewComponent {
       \u0275\u0275advance(3);
       \u0275\u0275textInterpolate2("", ctx.abs(ctx.liveDelta()), "% ", ctx.liveDelta() >= 0 ? "More than yesterday" : "Less than yesterday");
       \u0275\u0275advance(6);
-      \u0275\u0275textInterpolate(ctx.footfall() === null ? "\u2014" : \u0275\u0275pipeBind1(38, 33, ctx.footfall()));
+      \u0275\u0275textInterpolate(ctx.footfall() === null ? "\u2014" : \u0275\u0275pipeBind1(38, 34, ctx.footfall()));
       \u0275\u0275advance(2);
       \u0275\u0275classProp("up", ctx.footDelta() >= 0)("down", ctx.footDelta() < 0);
       \u0275\u0275advance();
@@ -15874,7 +15887,7 @@ var OverviewComponent = class _OverviewComponent {
 
   <div class="page-head">
     <h2>Overview</h2>
-    <button type="button" class="date-btn" (click)="load()" title="Refresh today's data">
+    <button type="button" class="date-btn" (click)="load()" [disabled]="loading()" title="Refresh today's data">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="3" y="4" width="18" height="18" rx="3" />
         <line x1="16" y1="2" x2="16" y2="6" />
@@ -16079,4 +16092,4 @@ var hour = (t, timeZone) => new Date(t).toLocaleTimeString("en-GB", { hour: "2-d
 export {
   OverviewComponent
 };
-//# sourceMappingURL=chunk-ZTJJUVUE.js.map
+//# sourceMappingURL=chunk-V6NTYP7Q.js.map

@@ -15,6 +15,7 @@ export interface DemoPoint { t: number; male: number; female: number; }
 export interface Demographics { series: DemoPoint[]; male: number; female: number; }
 export interface Entry { name: string; gender: string; entry: number | null; exit: number | null; dwell: number | null; }
 export interface EntriesPage { rows: Entry[]; total: number; }
+export interface YesterdayBaseline { fp: number; dp: number; opLast: number; }
 
 const toMs = (v: any): number | null => {
   if (v == null || v === '') return null;
@@ -34,8 +35,17 @@ const list = (r: any): any[] =>
 export class AnalyticsService {
   private http = inject(HttpClient);
   private site = inject(SiteService);
+  private yesterdayCache = new Map<string, YesterdayBaseline>();
   private post = (p: string, body: object) =>
     this.http.post<any>(`${API_BASE}/api/analytics/${p}`, { ...body, siteId: this.site.selectedId() });
+
+  getYesterdayCache(key: string): YesterdayBaseline | undefined {
+    return this.yesterdayCache.get(key);
+  }
+
+  setYesterdayCache(key: string, val: YesterdayBaseline) {
+    this.yesterdayCache.set(key, val);
+  }
 
   private tz() { return this.site.selected()?.timezone; }
   today(): Range { return { fromUtc: startOfDay(Date.now(), this.tz()), toUtc: Date.now() }; }

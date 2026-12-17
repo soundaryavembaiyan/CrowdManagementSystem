@@ -63,7 +63,7 @@ export class OverviewComponent implements OnDestroy {
 
   constructor() {
     effect(() => {
-      if (this.site.selected()) untracked(() => this.load());
+      if (this.site.selected()) untracked(() => this.load(true));
     });
   }
 
@@ -84,21 +84,31 @@ export class OverviewComponent implements OnDestroy {
     this.spinner.hide('overviewSpinner');
   }
 
-  load() {
+  load(force = false) {
+    if (!force && this.loading()) return;
+    const siteId = this.site.selectedId();
+    if (!siteId) return;
+
     const seq = ++this.reqSeq;
     this.loadSub?.unsubscribe();
     this.loading.set(true);
     this.error.set('');
     this.spinner.show('overviewSpinner');
+
     const t = this.api.today();
+    const cacheKey = `${siteId}:${t.fromUtc}`;
+    const cached = this.api.getYesterdayCache(cacheKey);
     const y = this.api.yesterday();
+
     this.loadSub = forkJoin({
       f: this.api.footfall(t),
-      fp: this.api.footfall(y).pipe(catchError(() => of(0))),
+      fp: cached ? of(cached.fp) : this.api.footfall(y).pipe(catchError(() => of(0))),
       d: this.api.dwell(t),
-      dp: this.api.dwell(y).pipe(catchError(() => of(0))),
+      dp: cached ? of(cached.dp) : this.api.dwell(y).pipe(catchError(() => of(0))),
       o: this.api.occupancy(t),
-      op: this.api.occupancy(y).pipe(catchError(() => of([] as Point[]))),
+      opLast: cached
+        ? of(cached.opLast)
+        : this.api.occupancy(y).pipe(catchError(() => of([] as Point[]))),
       g: this.api.demographics(t)
     })
       .pipe(
@@ -111,12 +121,16 @@ export class OverviewComponent implements OnDestroy {
       )
       .subscribe({
         next: r => {
+          const opLast = typeof r.opLast === 'number' ? r.opLast : (r.opLast.at(-1)?.v ?? 0);
+          if (!cached) {
+            this.api.setYesterdayCache(cacheKey, { fp: r.fp, dp: r.dp, opLast });
+          }
           this.footfall.set(r.f);
           this.footPrev.set(r.fp);
           this.dwell.set(r.d);
           this.dwellPrev.set(r.dp);
           this.occ.set(r.o);
-          this.occPrevLast.set(r.op.at(-1)?.v ?? 0);
+          this.occPrevLast.set(opLast);
           this.demo.set(r.g);
           const last = r.o.at(-1);
           this.snapshot.set(last ? Math.round(last.v) : null);

@@ -1,6 +1,6 @@
 import {
   AnalyticsService
-} from "./chunk-UMRYGIDG.js";
+} from "./chunk-BKGOI32I.js";
 import {
   NgxSpinnerComponent,
   NgxSpinnerService
@@ -225,7 +225,7 @@ var EntriesComponent = class _EntriesComponent {
       if (this.site.selected()) {
         untracked(() => {
           this.page.set(1);
-          this.load();
+          this.load(true);
         });
       }
     });
@@ -234,7 +234,7 @@ var EntriesComponent = class _EntriesComponent {
     if (p < 1 || p > this.pages() || p === this.page() || this.loading())
       return;
     this.page.set(p);
-    this.load();
+    this.load(true);
   }
   formatTime(ts) {
     if (!ts)
@@ -263,7 +263,9 @@ var EntriesComponent = class _EntriesComponent {
     this.loadSub?.unsubscribe();
     this.spinner.hide("entriesSpinner");
   }
-  load() {
+  load(force = false) {
+    if (!force && this.loading())
+      return;
     const seq = ++this.reqSeq;
     this.loadSub?.unsubscribe();
     this.loading.set(true);
@@ -289,7 +291,7 @@ var EntriesComponent = class _EntriesComponent {
   static \u0275fac = function EntriesComponent_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _EntriesComponent)();
   };
-  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _EntriesComponent, selectors: [["app-entries"]], decls: 44, vars: 5, consts: [[1, "page"], ["name", "entriesSpinner", "bdColor", "rgba(0, 0, 0, 0.72)", "size", "medium", "color", "#ffffff", "type", "ball-spin-clockwise", 3, "fullScreen"], [1, "spinner-label"], [1, "page-head"], ["type", "button", "title", "Refresh today's entries", 1, "date-btn", 3, "click"], ["viewBox", "0 0 24 24", "fill", "none", "stroke", "currentColor", "stroke-width", "1.8", "stroke-linecap", "round", "stroke-linejoin", "round", "aria-hidden", "true"], ["x", "3", "y", "4", "width", "18", "height", "18", "rx", "3"], ["x1", "16", "y1", "2", "x2", "16", "y2", "6"], ["x1", "8", "y1", "2", "x2", "8", "y2", "6"], ["x1", "3", "y1", "10", "x2", "21", "y2", "10"], ["role", "alert", 1, "err"], [1, "table-card"], [1, "scroll"], ["aria-label", "Pagination", 1, "pager"], ["type", "button", "aria-label", "Previous page", 1, "nav-arrow", 3, "click", "disabled"], ["viewBox", "0 0 24 24", "fill", "none", "stroke", "currentColor", "stroke-width", "2", "stroke-linecap", "round", "stroke-linejoin", "round", "aria-hidden", "true"], ["points", "15 18 9 12 15 6"], ["type", "button", "aria-label", "Next page", 1, "nav-arrow", 3, "click", "disabled"], ["points", "9 18 15 12 9 6"], ["type", "button", 3, "click"], [1, "visitor"], ["aria-hidden", "true", 1, "v-avatar"], [3, "title"], ["colspan", "5", 1, "empty-cell"], [1, "empty-state"], ["viewBox", "0 0 24 24", "fill", "none", "stroke", "currentColor", "stroke-width", "1.6", "stroke-linecap", "round", "stroke-linejoin", "round", "aria-hidden", "true"], ["d", "M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"], ["cx", "9", "cy", "7", "r", "4"], ["d", "M23 21v-2a4 4 0 0 0-3-3.87"], ["d", "M16 3.13a4 4 0 0 1 0 7.75"], ["type", "button", 1, "retry-inline"], ["type", "button", 1, "retry-inline", 3, "click"], ["aria-hidden", "true", 1, "ellipsis"], ["type", "button", 1, "page-num", 3, "active", "disabled"], ["type", "button", 1, "page-num", 3, "click", "disabled"]], template: function EntriesComponent_Template(rf, ctx) {
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _EntriesComponent, selectors: [["app-entries"]], decls: 44, vars: 6, consts: [[1, "page"], ["name", "entriesSpinner", "bdColor", "rgba(0, 0, 0, 0.72)", "size", "medium", "color", "#ffffff", "type", "ball-spin-clockwise", 3, "fullScreen"], [1, "spinner-label"], [1, "page-head"], ["type", "button", "title", "Refresh today's entries", 1, "date-btn", 3, "click", "disabled"], ["viewBox", "0 0 24 24", "fill", "none", "stroke", "currentColor", "stroke-width", "1.8", "stroke-linecap", "round", "stroke-linejoin", "round", "aria-hidden", "true"], ["x", "3", "y", "4", "width", "18", "height", "18", "rx", "3"], ["x1", "16", "y1", "2", "x2", "16", "y2", "6"], ["x1", "8", "y1", "2", "x2", "8", "y2", "6"], ["x1", "3", "y1", "10", "x2", "21", "y2", "10"], ["role", "alert", 1, "err"], [1, "table-card"], [1, "scroll"], ["aria-label", "Pagination", 1, "pager"], ["type", "button", "aria-label", "Previous page", 1, "nav-arrow", 3, "click", "disabled"], ["viewBox", "0 0 24 24", "fill", "none", "stroke", "currentColor", "stroke-width", "2", "stroke-linecap", "round", "stroke-linejoin", "round", "aria-hidden", "true"], ["points", "15 18 9 12 15 6"], ["type", "button", "aria-label", "Next page", 1, "nav-arrow", 3, "click", "disabled"], ["points", "9 18 15 12 9 6"], ["type", "button", 3, "click"], [1, "visitor"], ["aria-hidden", "true", 1, "v-avatar"], [3, "title"], ["colspan", "5", 1, "empty-cell"], [1, "empty-state"], ["viewBox", "0 0 24 24", "fill", "none", "stroke", "currentColor", "stroke-width", "1.6", "stroke-linecap", "round", "stroke-linejoin", "round", "aria-hidden", "true"], ["d", "M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"], ["cx", "9", "cy", "7", "r", "4"], ["d", "M23 21v-2a4 4 0 0 0-3-3.87"], ["d", "M16 3.13a4 4 0 0 1 0 7.75"], ["type", "button", 1, "retry-inline"], ["type", "button", 1, "retry-inline", 3, "click"], ["aria-hidden", "true", 1, "ellipsis"], ["type", "button", 1, "page-num", 3, "active", "disabled"], ["type", "button", 1, "page-num", 3, "click", "disabled"]], template: function EntriesComponent_Template(rf, ctx) {
     if (rf & 1) {
       \u0275\u0275elementStart(0, "div", 0)(1, "ngx-spinner", 1)(2, "p", 2);
       \u0275\u0275text(3, "Loading...");
@@ -350,7 +352,9 @@ var EntriesComponent = class _EntriesComponent {
     if (rf & 2) {
       \u0275\u0275advance();
       \u0275\u0275property("fullScreen", true);
-      \u0275\u0275advance(14);
+      \u0275\u0275advance(6);
+      \u0275\u0275property("disabled", ctx.loading());
+      \u0275\u0275advance(8);
       \u0275\u0275conditional(ctx.error() ? 15 : -1);
       \u0275\u0275advance(17);
       \u0275\u0275repeater(ctx.rows());
@@ -380,7 +384,7 @@ var EntriesComponent = class _EntriesComponent {
 
   <div class="page-head">
     <h2>Crowd Entries</h2>
-    <button type="button" class="date-btn" (click)="load()" title="Refresh today's entries">
+    <button type="button" class="date-btn" (click)="load()" [disabled]="loading()" title="Refresh today's entries">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="3" y="4" width="18" height="18" rx="3" />
         <line x1="16" y1="2" x2="16" y2="6" />
@@ -499,4 +503,4 @@ var EntriesComponent = class _EntriesComponent {
 export {
   EntriesComponent
 };
-//# sourceMappingURL=chunk-RI24PBW3.js.map
+//# sourceMappingURL=chunk-PCSFPSAH.js.map

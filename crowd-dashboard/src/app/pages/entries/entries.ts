@@ -41,7 +41,7 @@ export class EntriesComponent implements OnDestroy {
       if (this.site.selected()) {
         untracked(() => {
           this.page.set(1);
-          this.load();
+          this.load(true);
         });
       }
     });
@@ -50,7 +50,7 @@ export class EntriesComponent implements OnDestroy {
   go(p: number) {
     if (p < 1 || p > this.pages() || p === this.page() || this.loading()) return;
     this.page.set(p);
-    this.load();
+    this.load(true);
   }
 
   formatTime(ts: number | null): string {
@@ -82,7 +82,8 @@ export class EntriesComponent implements OnDestroy {
     this.spinner.hide('entriesSpinner');
   }
 
-  load() {
+  load(force = false) {
+    if (!force && this.loading()) return;
     const seq = ++this.reqSeq;
     this.loadSub?.unsubscribe();
     this.loading.set(true);

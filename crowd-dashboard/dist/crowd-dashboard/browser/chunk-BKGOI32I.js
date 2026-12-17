@@ -43,7 +43,14 @@ var list = (r) => Array.isArray(r) ? r : r?.data ?? r?.buckets ?? r?.series ?? r
 var AnalyticsService = class _AnalyticsService {
   http = inject(HttpClient);
   site = inject(SiteService);
+  yesterdayCache = /* @__PURE__ */ new Map();
   post = (p, body) => this.http.post(`${API_BASE}/api/analytics/${p}`, __spreadProps(__spreadValues({}, body), { siteId: this.site.selectedId() }));
+  getYesterdayCache(key) {
+    return this.yesterdayCache.get(key);
+  }
+  setYesterdayCache(key, val) {
+    this.yesterdayCache.set(key, val);
+  }
   tz() {
     return this.site.selected()?.timezone;
   }
@@ -163,4 +170,4 @@ function mockEntries(page, limit) {
 export {
   AnalyticsService
 };
-//# sourceMappingURL=chunk-UMRYGIDG.js.map
+//# sourceMappingURL=chunk-BKGOI32I.js.map
