@@ -1,3 +1,5 @@
+@import '../node_modules/ngx-spinner/animations/ball-spin-clockwise.css';
+
 :root {
   --ink: #0b2c2c;
   --ink2: #12423f;

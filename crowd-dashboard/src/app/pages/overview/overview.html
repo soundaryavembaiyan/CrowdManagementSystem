@@ -1,4 +1,15 @@
 <div class="page">
+  <ngx-spinner
+    name="overviewSpinner"
+    bdColor="rgba(0, 0, 0, 0.72)"
+    size="medium"
+    color="#ffffff"
+    type="ball-spin-clockwise"
+    [fullScreen]="true"
+  >
+    <p class="spinner-label">Loading...</p>
+  </ngx-spinner>
+
   <div class="page-head">
     <h2>Overview</h2>
     <button type="button" class="date-btn" (click)="load()" title="Refresh today's data">

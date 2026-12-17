@@ -1,17 +1,22 @@
-import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import { Component, OnDestroy, computed, effect, inject, signal, untracked } from '@angular/core';
 import { DatePipe, TitleCasePipe } from '@angular/common';
+import { Subscription, finalize } from 'rxjs';
+import { NgxSpinnerComponent, NgxSpinnerService } from 'ngx-spinner';
 import { AnalyticsService, Entry } from '../../core/analytics.service';
 import { SiteService } from '../../core/site.service';
 
 @Component({
   selector: 'app-entries',
-  imports: [DatePipe, TitleCasePipe],
+  imports: [DatePipe, TitleCasePipe, NgxSpinnerComponent],
   templateUrl: './entries.html',
   styleUrl: './entries.scss'
 })
-export class EntriesComponent {
+export class EntriesComponent implements OnDestroy {
   private api = inject(AnalyticsService);
   private site = inject(SiteService);
+  private spinner = inject(NgxSpinnerService);
+  private loadSub?: Subscription;
+  private reqSeq = 0;
   readonly size = 10;
 
   rows = signal<Entry[]>([]);
@@ -62,19 +67,30 @@ export class EntriesComponent {
     return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
   }
 
+  ngOnDestroy() {
+    this.loadSub?.unsubscribe();
+    this.spinner.hide('entriesSpinner');
+  }
+
   load() {
+    const seq = ++this.reqSeq;
+    this.loadSub?.unsubscribe();
     this.loading.set(true);
     this.error.set('');
-    this.api.entries(this.api.today(), this.page(), this.size).subscribe({
-      next: r => {
-        this.rows.set(r.rows);
-        this.total.set(r.total);
-        this.loading.set(false);
-      },
-      error: () => {
-        this.loading.set(false);
-        this.error.set('Could not load entries.');
-      }
-    });
+    this.spinner.show('entriesSpinner');
+    this.loadSub = this.api
+      .entries(this.api.today(), this.page(), this.size)
+      .pipe(finalize(() => { if (this.reqSeq === seq) this.spinner.hide('entriesSpinner'); }))
+      .subscribe({
+        next: r => {
+          this.rows.set(r.rows);
+          this.total.set(r.total);
+          this.loading.set(false);
+        },
+        error: () => {
+          this.loading.set(false);
+          this.error.set('Could not load entries.');
+        }
+      });
   }
 }

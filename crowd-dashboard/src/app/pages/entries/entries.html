@@ -1,4 +1,15 @@
 <div class="page">
+  <ngx-spinner
+    name="entriesSpinner"
+    bdColor="rgba(0, 0, 0, 0.72)"
+    size="medium"
+    color="#ffffff"
+    type="ball-spin-clockwise"
+    [fullScreen]="true"
+  >
+    <p class="spinner-label">Loading...</p>
+  </ngx-spinner>
+
   <div class="page-head">
     <h2>Crowd Entries</h2>
     <button type="button" class="date-btn" (click)="load()" title="Refresh today's entries">
@@ -45,7 +56,7 @@
           } @empty {
             <tr>
               <td colspan="5" class="empty-cell">
-                {{ loading() ? 'Loading entries…' : 'No entries for today yet.' }}
+                {{ loading() ? '' : 'No entries for today yet.' }}
               </td>
             </tr>
           }

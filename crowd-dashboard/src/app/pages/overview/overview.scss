@@ -1,8 +1,17 @@
 .page {
+  position: relative;
+  min-height: calc(100vh - 64px);
   padding: 22px 24px 32px;
   display: flex;
   flex-direction: column;
   gap: 20px;
+}
+
+.spinner-label {
+  margin: 14px 0 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: #ffffff;
 }
 
 .page-head {

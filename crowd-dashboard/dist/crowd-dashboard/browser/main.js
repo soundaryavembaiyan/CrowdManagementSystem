@@ -2,11 +2,14 @@ import {
   AuthService,
   Router,
   RouterOutlet,
-  bootstrapApplication,
   provideRouter
-} from "./chunk-HGZDQDUF.js";
+} from "./chunk-LNUHN45A.js";
+import {
+  provideSpinnerConfig
+} from "./chunk-KPPJPPEU.js";
 import {
   Component,
+  bootstrapApplication,
   catchError,
   inject,
   provideHttpClient,
@@ -17,22 +20,22 @@ import {
   ɵsetClassDebugInfo,
   ɵɵdefineComponent,
   ɵɵelement
-} from "./chunk-7HLYV2QH.js";
+} from "./chunk-7Q4S6LA7.js";
 
 // src/app/core/auth.guard.ts
 var authGuard = () => inject(AuthService).isLoggedIn() ? true : inject(Router).createUrlTree(["/login"]);
 
 // src/app/app.routes.ts
 var routes = [
-  { path: "login", loadComponent: () => import("./chunk-VEOFVW3D.js").then((m) => m.LoginComponent) },
+  { path: "login", loadComponent: () => import("./chunk-4S4KIS7W.js").then((m) => m.LoginComponent) },
   {
     path: "",
     canActivate: [authGuard],
-    loadComponent: () => import("./chunk-5BLRGVGD.js").then((m) => m.ShellComponent),
+    loadComponent: () => import("./chunk-MZE5XRJI.js").then((m) => m.ShellComponent),
     children: [
       { path: "", pathMatch: "full", redirectTo: "overview" },
-      { path: "overview", loadComponent: () => import("./chunk-HUXFIXMK.js").then((m) => m.OverviewComponent) },
-      { path: "entries", loadComponent: () => import("./chunk-E6JQ5VVF.js").then((m) => m.EntriesComponent) }
+      { path: "overview", loadComponent: () => import("./chunk-T73N67ZA.js").then((m) => m.OverviewComponent) },
+      { path: "entries", loadComponent: () => import("./chunk-FEMGPLHQ.js").then((m) => m.EntriesComponent) }
     ]
   },
   { path: "**", redirectTo: "" }
@@ -53,7 +56,12 @@ var authInterceptor = (req, next) => {
 
 // src/app/app.config.ts
 var appConfig = {
-  providers: [provideZoneChangeDetection({ eventCoalescing: true }), provideRouter(routes), provideHttpClient(withInterceptors([authInterceptor]))]
+  providers: [
+    provideZoneChangeDetection({ eventCoalescing: true }),
+    provideRouter(routes),
+    provideHttpClient(withInterceptors([authInterceptor])),
+    provideSpinnerConfig({ type: "ball-spin-clockwise" })
+  ]
 };
 
 // src/app/app.component.ts

@@ -1,6 +1,7 @@
-import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import { Component, OnDestroy, computed, effect, inject, signal, untracked } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
-import { forkJoin } from 'rxjs';
+import { Subscription, finalize, forkJoin } from 'rxjs';
+import { NgxSpinnerComponent, NgxSpinnerService } from 'ngx-spinner';
 import { AnalyticsService, DemoPoint, Demographics, Point } from '../../core/analytics.service';
 import { SocketService } from '../../core/socket.service';
 import { SiteService } from '../../core/site.service';
@@ -8,14 +9,17 @@ import { ChartComponent } from '../../shared/chart';
 
 @Component({
   selector: 'app-overview',
-  imports: [ChartComponent, DecimalPipe],
+  imports: [ChartComponent, DecimalPipe, NgxSpinnerComponent],
   templateUrl: './overview.html',
   styleUrl: './overview.scss'
 })
-export class OverviewComponent {
+export class OverviewComponent implements OnDestroy {
   private api = inject(AnalyticsService);
   socket = inject(SocketService);
   private site = inject(SiteService);
+  private spinner = inject(NgxSpinnerService);
+  private loadSub?: Subscription;
+  private reqSeq = 0;
 
   footfall = signal<number | null>(null);
   footPrev = signal(0);
@@ -72,11 +76,19 @@ export class OverviewComponent {
     return `${String(m).padStart(2, '0')}min ${String(s).padStart(2, '0')}sec`;
   }
 
+  ngOnDestroy() {
+    this.loadSub?.unsubscribe();
+    this.spinner.hide('overviewSpinner');
+  }
+
   load() {
+    const seq = ++this.reqSeq;
+    this.loadSub?.unsubscribe();
     this.error.set('');
+    this.spinner.show('overviewSpinner');
     const t = this.api.today();
     const y = this.api.yesterday();
-    forkJoin({
+    this.loadSub = forkJoin({
       f: this.api.footfall(t),
       fp: this.api.footfall(y),
       d: this.api.dwell(t),
@@ -84,23 +96,25 @@ export class OverviewComponent {
       o: this.api.occupancy(t),
       op: this.api.occupancy(y),
       g: this.api.demographics(t)
-    }).subscribe({
-      next: r => {
-        this.footfall.set(r.f);
-        this.footPrev.set(r.fp);
-        this.dwell.set(r.d);
-        this.dwellPrev.set(r.dp);
-        this.occ.set(r.o);
-        this.occPrevLast.set(r.op.at(-1)?.v ?? 0);
-        this.demo.set(r.g);
-        const last = r.o.at(-1);
-        if (last) this.snapshot.set(last.v);
-      },
-      error: e => {
-        console.log('API error', e.url, e.status, e.error);
-        this.error.set('Could not load analytics.');
-      }
-    });
+    })
+      .pipe(finalize(() => { if (this.reqSeq === seq) this.spinner.hide('overviewSpinner'); }))
+      .subscribe({
+        next: r => {
+          this.footfall.set(r.f);
+          this.footPrev.set(r.fp);
+          this.dwell.set(r.d);
+          this.dwellPrev.set(r.dp);
+          this.occ.set(r.o);
+          this.occPrevLast.set(r.op.at(-1)?.v ?? 0);
+          this.demo.set(r.g);
+          const last = r.o.at(-1);
+          if (last) this.snapshot.set(last.v);
+        },
+        error: e => {
+          console.log('API error', e.url, e.status, e.error);
+          this.error.set('Could not load analytics.');
+        }
+      });
   }
 }
 
