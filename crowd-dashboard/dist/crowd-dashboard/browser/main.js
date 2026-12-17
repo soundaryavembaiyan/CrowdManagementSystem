@@ -3,10 +3,10 @@ import {
   Router,
   RouterOutlet,
   provideRouter
-} from "./chunk-LNUHN45A.js";
+} from "./chunk-4G2IIR6P.js";
 import {
   provideSpinnerConfig
-} from "./chunk-KPPJPPEU.js";
+} from "./chunk-WWKNT6Z4.js";
 import {
   Component,
   bootstrapApplication,
@@ -20,22 +20,22 @@ import {
   ɵsetClassDebugInfo,
   ɵɵdefineComponent,
   ɵɵelement
-} from "./chunk-7Q4S6LA7.js";
+} from "./chunk-MX3NPXBE.js";
 
 // src/app/core/auth.guard.ts
 var authGuard = () => inject(AuthService).isLoggedIn() ? true : inject(Router).createUrlTree(["/login"]);
 
 // src/app/app.routes.ts
 var routes = [
-  { path: "login", loadComponent: () => import("./chunk-4S4KIS7W.js").then((m) => m.LoginComponent) },
+  { path: "login", loadComponent: () => import("./chunk-AZYM3S2Y.js").then((m) => m.LoginComponent) },
   {
     path: "",
     canActivate: [authGuard],
-    loadComponent: () => import("./chunk-MZE5XRJI.js").then((m) => m.ShellComponent),
+    loadComponent: () => import("./chunk-YQWFXEFE.js").then((m) => m.ShellComponent),
     children: [
       { path: "", pathMatch: "full", redirectTo: "overview" },
-      { path: "overview", loadComponent: () => import("./chunk-T73N67ZA.js").then((m) => m.OverviewComponent) },
-      { path: "entries", loadComponent: () => import("./chunk-FEMGPLHQ.js").then((m) => m.EntriesComponent) }
+      { path: "overview", loadComponent: () => import("./chunk-ZTJJUVUE.js").then((m) => m.OverviewComponent) },
+      { path: "entries", loadComponent: () => import("./chunk-RI24PBW3.js").then((m) => m.EntriesComponent) }
     ]
   },
   { path: "**", redirectTo: "" }

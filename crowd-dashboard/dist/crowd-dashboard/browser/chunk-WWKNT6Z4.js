@@ -54,7 +54,7 @@ import {
   ɵɵsanitizeHtml,
   ɵɵstyleProp,
   ɵɵviewQuery
-} from "./chunk-7Q4S6LA7.js";
+} from "./chunk-MX3NPXBE.js";
 
 // node_modules/ngx-spinner/fesm2022/ngx-spinner.mjs
 var _c0 = ["overlay"];
@@ -732,4 +732,4 @@ export {
   NgxSpinnerComponent,
   provideSpinnerConfig
 };
-//# sourceMappingURL=chunk-KPPJPPEU.js.map
+//# sourceMappingURL=chunk-WWKNT6Z4.js.map

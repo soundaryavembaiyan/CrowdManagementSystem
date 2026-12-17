@@ -13,11 +13,7 @@
 
     <div class="sidebar-top">
       <div class="brand-logo" [class.hidden-label]="collapsed()">
-        <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <path d="M16 3C9.373 3 4 8.02 4 14.21c0 3.07 1.325 5.85 3.475 7.875L7 28l5.19-2.85c1.21.33 2.49.51 3.81.51 6.627 0 12-5.02 12-11.45C28 8.02 22.627 3 16 3Z" fill="#ffffff" />
-          <path d="M11.2 14.3a5.2 5.2 0 0 1 7.6-4.6M13.2 16.5a2.8 2.8 0 0 1 4.1-2.5" stroke="#0b3634" stroke-width="2.1" stroke-linecap="round" />
-          <circle cx="15.8" cy="18.2" r="1.4" fill="#0b3634" />
-        </svg>
+        <img class="mark" src="/images/kloudspot-logo.png" alt="" aria-hidden="true" />
         <span class="wordmark">kloudspot</span>
       </div>
 
@@ -85,13 +81,13 @@
             <path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z" />
             <circle cx="12" cy="10" r="2.2" />
           </svg>
-          <select aria-label="Select site" (change)="site.select($any($event.target).value)">
+          <select aria-label="Select site" (change)="site.select($any($event.target).value)" [disabled]="site.loading() || !site.sites().length">
             @for (s of site.sites(); track s.siteId) {
               <option [value]="s.siteId" [selected]="s.siteId === site.selectedId()">
                 {{ s.name }}
               </option>
             } @empty {
-              <option value="">Loading sites…</option>
+              <option value="">{{ site.loading() ? 'Loading sites…' : 'No sites available' }}</option>
             }
           </select>
           <svg class="chev-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -133,9 +129,12 @@
                 <p class="pop-empty">No movement alerts yet.</p>
               } @else {
                 <ul class="pop-list">
-                  @for (a of socket.alerts().slice(0, 8); track a.id) {
+                  @for (a of socket.alerts(); track a.id) {
                     <li [class]="a.severity">
-                      <strong>{{ a.action }}</strong> in {{ a.zone }}
+                      <div class="pop-row">
+                        <span><strong>{{ a.person ? a.person + ' · ' : '' }}{{ a.action }}</strong> in {{ a.zone }}</span>
+                        <span class="sev-badge">{{ a.severity }}</span>
+                      </div>
                       <small>{{ a.site }} · {{ a.at | date:'HH:mm:ss' }}</small>
                     </li>
                   }
@@ -159,6 +158,12 @@
     </header>
 
     <div class="content">
+      @if (site.error()) {
+        <div class="site-err" role="alert">
+          <span>{{ site.error() }}</span>
+          <button type="button" (click)="site.load()">Retry</button>
+        </div>
+      }
       <router-outlet />
     </div>
   </div>

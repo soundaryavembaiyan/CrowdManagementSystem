@@ -1,6 +1,6 @@
 import { Component, OnDestroy, computed, effect, inject, signal, untracked } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
-import { Subscription, finalize, forkJoin } from 'rxjs';
+import { Subscription, catchError, finalize, forkJoin, of } from 'rxjs';
 import { NgxSpinnerComponent, NgxSpinnerService } from 'ngx-spinner';
 import { AnalyticsService, DemoPoint, Demographics, Point } from '../../core/analytics.service';
 import { SocketService } from '../../core/socket.service';
@@ -28,10 +28,11 @@ export class OverviewComponent implements OnDestroy {
   occ = signal<Point[]>([]);
   occPrevLast = signal(0);
   demo = signal<Demographics | null>(null);
+  loading = signal(false);
   error = signal('');
   private snapshot = signal<number | null>(null);
 
-  live = computed(() => this.socket.liveOccupancy() ?? this.snapshot());
+  live = computed(() => this.socket.occupancyFor(this.site.selectedId()) ?? this.snapshot());
   liveDelta = computed(() => pct(this.live(), this.occPrevLast()));
   footDelta = computed(() => pct(this.footfall(), this.footPrev()));
   dwellDelta = computed(() => pct(this.dwell(), this.dwellPrev()));
@@ -58,9 +59,11 @@ export class OverviewComponent implements OnDestroy {
     return total ? 100 - this.malePct() : 0;
   });
 
+  hasDemoTotals = computed(() => (this.demo()?.male ?? 0) + (this.demo()?.female ?? 0) > 0);
+
   constructor() {
     effect(() => {
-      if (this.site.selectedId()) untracked(() => this.load());
+      if (this.site.selected()) untracked(() => this.load());
     });
   }
 
@@ -84,20 +87,28 @@ export class OverviewComponent implements OnDestroy {
   load() {
     const seq = ++this.reqSeq;
     this.loadSub?.unsubscribe();
+    this.loading.set(true);
     this.error.set('');
     this.spinner.show('overviewSpinner');
     const t = this.api.today();
     const y = this.api.yesterday();
     this.loadSub = forkJoin({
       f: this.api.footfall(t),
-      fp: this.api.footfall(y),
+      fp: this.api.footfall(y).pipe(catchError(() => of(0))),
       d: this.api.dwell(t),
-      dp: this.api.dwell(y),
+      dp: this.api.dwell(y).pipe(catchError(() => of(0))),
       o: this.api.occupancy(t),
-      op: this.api.occupancy(y),
+      op: this.api.occupancy(y).pipe(catchError(() => of([] as Point[]))),
       g: this.api.demographics(t)
     })
-      .pipe(finalize(() => { if (this.reqSeq === seq) this.spinner.hide('overviewSpinner'); }))
+      .pipe(
+        finalize(() => {
+          if (this.reqSeq === seq) {
+            this.loading.set(false);
+            this.spinner.hide('overviewSpinner');
+          }
+        })
+      )
       .subscribe({
         next: r => {
           this.footfall.set(r.f);
@@ -108,11 +119,14 @@ export class OverviewComponent implements OnDestroy {
           this.occPrevLast.set(r.op.at(-1)?.v ?? 0);
           this.demo.set(r.g);
           const last = r.o.at(-1);
-          if (last) this.snapshot.set(last.v);
+          this.snapshot.set(last ? Math.round(last.v) : null);
         },
         error: e => {
-          console.log('API error', e.url, e.status, e.error);
-          this.error.set('Could not load analytics.');
+          this.error.set(
+            e?.status === 0
+              ? 'Network error — unable to reach the analytics server.'
+              : 'Could not load overview analytics.'
+          );
         }
       });
   }

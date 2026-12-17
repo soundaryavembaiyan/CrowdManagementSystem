@@ -11,13 +11,34 @@ export class SiteService {
   readonly sites = signal<Site[]>([]);
   readonly selectedId = signal<string | null>(sessionStorage.getItem(KEY));
   readonly selected = computed(() => this.sites().find(s => s.siteId === this.selectedId()) ?? null);
+  readonly loading = signal(false);
+  readonly error = signal('');
 
   load() {
-    if (USE_MOCK) { this.sites.set([{ siteId: 'MOCK', name: 'Sample site', timezone: 'Asia/Dubai' }]); this.select('MOCK'); return; }
-    this.http.get<any>(`${API_BASE}/api/sites`).subscribe(r => {
-      const list: Site[] = Array.isArray(r) ? r : r?.data ?? r?.sites ?? [];
-      this.sites.set(list);
-      if (!list.some(s => s.siteId === this.selectedId())) this.select(list[0]?.siteId ?? null);
+    this.error.set('');
+    if (USE_MOCK) {
+      this.sites.set([{ siteId: 'MOCK', name: 'Sample site', timezone: 'Asia/Dubai' }]);
+      this.select('MOCK');
+      return;
+    }
+    this.loading.set(true);
+    this.http.get<any>(`${API_BASE}/api/sites`).subscribe({
+      next: r => {
+        const list: Site[] = Array.isArray(r) ? r : r?.data ?? r?.sites ?? [];
+        this.sites.set(list);
+        this.loading.set(false);
+        if (!list.some(s => s.siteId === this.selectedId())) {
+          this.select(list[0]?.siteId ?? null);
+        }
+      },
+      error: e => {
+        this.loading.set(false);
+        this.error.set(
+          e?.status === 0
+            ? 'Cannot reach the server to load sites. Check your connection.'
+            : 'Could not load sites.'
+        );
+      }
     });
   }
 

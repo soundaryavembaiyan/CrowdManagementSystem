@@ -1,17 +1,17 @@
 import {
   SocketService
-} from "./chunk-DJHBDQN3.js";
-import "./chunk-LNUHN45A.js";
+} from "./chunk-EPTSXFXT.js";
+import "./chunk-4G2IIR6P.js";
 import {
   AnalyticsService
-} from "./chunk-NFP4C5KY.js";
+} from "./chunk-UMRYGIDG.js";
 import {
   NgxSpinnerComponent,
   NgxSpinnerService
-} from "./chunk-KPPJPPEU.js";
+} from "./chunk-WWKNT6Z4.js";
 import {
   SiteService
-} from "./chunk-RRIL2V6H.js";
+} from "./chunk-5BPRHDYR.js";
 import {
   Component,
   DecimalPipe,
@@ -19,12 +19,14 @@ import {
   ViewChild,
   __spreadProps,
   __spreadValues,
+  catchError,
   computed,
   effect,
   finalize,
   forkJoin,
   inject,
   input,
+  of,
   setClassMetadata,
   signal,
   untracked,
@@ -60,7 +62,7 @@ import {
   ɵɵtextInterpolate1,
   ɵɵtextInterpolate2,
   ɵɵviewQuery
-} from "./chunk-7Q4S6LA7.js";
+} from "./chunk-MX3NPXBE.js";
 
 // node_modules/@kurkle/color/dist/color.esm.js
 function round(value) {
@@ -15370,7 +15372,7 @@ var ChartComponent = class _ChartComponent {
           animation: false,
           cutout: doughnut ? "72%" : void 0,
           layout: {
-            padding: showLiveMarker ? { top: 6, right: 14 } : { top: 4, right: 8 }
+            padding: showLiveMarker ? { top: 6, right: 16 } : { top: 4, right: 8 }
           },
           plugins: __spreadValues({
             legend: { display: showLegend, position: "bottom" }
@@ -15442,7 +15444,7 @@ function OverviewComponent_Conditional_15_Template(rf, ctx) {
     const _r1 = \u0275\u0275getCurrentView();
     \u0275\u0275elementStart(0, "p", 10);
     \u0275\u0275text(1);
-    \u0275\u0275elementStart(2, "button", 45);
+    \u0275\u0275elementStart(2, "button", 44);
     \u0275\u0275listener("click", function OverviewComponent_Conditional_15_Template_button_click_2_listener() {
       \u0275\u0275restoreView(_r1);
       const ctx_r1 = \u0275\u0275nextContext();
@@ -15461,7 +15463,7 @@ function OverviewComponent_Conditional_28_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275namespaceSVG();
     \u0275\u0275elementStart(0, "svg", 19);
-    \u0275\u0275element(1, "polyline", 46)(2, "polyline", 47);
+    \u0275\u0275element(1, "polyline", 45)(2, "polyline", 46);
     \u0275\u0275elementEnd();
   }
 }
@@ -15469,7 +15471,7 @@ function OverviewComponent_Conditional_29_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275namespaceSVG();
     \u0275\u0275elementStart(0, "svg", 19);
-    \u0275\u0275element(1, "polyline", 48)(2, "polyline", 49);
+    \u0275\u0275element(1, "polyline", 47)(2, "polyline", 48);
     \u0275\u0275elementEnd();
   }
 }
@@ -15477,7 +15479,7 @@ function OverviewComponent_Conditional_40_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275namespaceSVG();
     \u0275\u0275elementStart(0, "svg", 19);
-    \u0275\u0275element(1, "polyline", 46)(2, "polyline", 47);
+    \u0275\u0275element(1, "polyline", 45)(2, "polyline", 46);
     \u0275\u0275elementEnd();
   }
 }
@@ -15485,7 +15487,7 @@ function OverviewComponent_Conditional_41_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275namespaceSVG();
     \u0275\u0275elementStart(0, "svg", 19);
-    \u0275\u0275element(1, "polyline", 48)(2, "polyline", 49);
+    \u0275\u0275element(1, "polyline", 47)(2, "polyline", 48);
     \u0275\u0275elementEnd();
   }
 }
@@ -15493,7 +15495,7 @@ function OverviewComponent_Conditional_51_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275namespaceSVG();
     \u0275\u0275elementStart(0, "svg", 19);
-    \u0275\u0275element(1, "polyline", 46)(2, "polyline", 47);
+    \u0275\u0275element(1, "polyline", 45)(2, "polyline", 46);
     \u0275\u0275elementEnd();
   }
 }
@@ -15501,8 +15503,98 @@ function OverviewComponent_Conditional_52_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275namespaceSVG();
     \u0275\u0275elementStart(0, "svg", 19);
-    \u0275\u0275element(1, "polyline", 48)(2, "polyline", 49);
+    \u0275\u0275element(1, "polyline", 47)(2, "polyline", 48);
     \u0275\u0275elementEnd();
+  }
+}
+function OverviewComponent_Conditional_64_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "div", 28);
+    \u0275\u0275namespaceSVG();
+    \u0275\u0275elementStart(1, "svg", 49);
+    \u0275\u0275element(2, "path", 50)(3, "path", 51);
+    \u0275\u0275elementEnd();
+    \u0275\u0275namespaceHTML();
+    \u0275\u0275elementStart(4, "p");
+    \u0275\u0275text(5);
+    \u0275\u0275elementEnd()();
+  }
+  if (rf & 2) {
+    const ctx_r1 = \u0275\u0275nextContext();
+    \u0275\u0275advance(5);
+    \u0275\u0275textInterpolate(ctx_r1.error() ? "Occupancy chart unavailable." : "No occupancy data for today yet.");
+  }
+}
+function OverviewComponent_Conditional_65_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275element(0, "app-chart", 29);
+  }
+  if (rf & 2) {
+    const ctx_r1 = \u0275\u0275nextContext();
+    \u0275\u0275property("labels", ctx_r1.occLabels())("datasets", \u0275\u0275pureFunction1(5, _c1, \u0275\u0275pureFunction1(3, _c02, ctx_r1.occData())))("showLiveMarker", true);
+  }
+}
+function OverviewComponent_Conditional_75_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "div", 28);
+    \u0275\u0275namespaceSVG();
+    \u0275\u0275elementStart(1, "svg", 49);
+    \u0275\u0275element(2, "circle", 52)(3, "path", 53);
+    \u0275\u0275elementEnd();
+    \u0275\u0275namespaceHTML();
+    \u0275\u0275elementStart(4, "p");
+    \u0275\u0275text(5);
+    \u0275\u0275elementEnd()();
+  }
+  if (rf & 2) {
+    const ctx_r1 = \u0275\u0275nextContext();
+    \u0275\u0275advance(5);
+    \u0275\u0275textInterpolate(ctx_r1.error() ? "Demographics unavailable." : "No demographic data yet.");
+  }
+}
+function OverviewComponent_Conditional_76_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275element(0, "app-chart", 54);
+    \u0275\u0275elementStart(1, "div", 55)(2, "span");
+    \u0275\u0275text(3, "Total Crowd");
+    \u0275\u0275elementEnd();
+    \u0275\u0275elementStart(4, "strong");
+    \u0275\u0275text(5);
+    \u0275\u0275elementEnd()();
+  }
+  if (rf & 2) {
+    let tmp_2_0;
+    const ctx_r1 = \u0275\u0275nextContext();
+    \u0275\u0275property("labels", \u0275\u0275pureFunction0(3, _c2))("datasets", \u0275\u0275pureFunction1(9, _c1, \u0275\u0275pureFunction1(7, _c4, \u0275\u0275pureFunction2(4, _c3, ((tmp_2_0 = ctx_r1.demo()) == null ? null : tmp_2_0.male) ?? 0, ((tmp_2_0 = ctx_r1.demo()) == null ? null : tmp_2_0.female) ?? 0))));
+    \u0275\u0275advance(5);
+    \u0275\u0275textInterpolate(ctx_r1.hasDemoTotals() ? "100%" : "0%");
+  }
+}
+function OverviewComponent_Conditional_106_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275elementStart(0, "div", 28);
+    \u0275\u0275namespaceSVG();
+    \u0275\u0275elementStart(1, "svg", 49);
+    \u0275\u0275element(2, "path", 50)(3, "path", 56);
+    \u0275\u0275elementEnd();
+    \u0275\u0275namespaceHTML();
+    \u0275\u0275elementStart(4, "p");
+    \u0275\u0275text(5);
+    \u0275\u0275elementEnd()();
+  }
+  if (rf & 2) {
+    const ctx_r1 = \u0275\u0275nextContext();
+    \u0275\u0275advance(5);
+    \u0275\u0275textInterpolate(ctx_r1.error() ? "Demographics timeline unavailable." : "No demographics trend for today yet.");
+  }
+}
+function OverviewComponent_Conditional_107_Template(rf, ctx) {
+  if (rf & 1) {
+    \u0275\u0275element(0, "app-chart", 43);
+  }
+  if (rf & 2) {
+    const ctx_r1 = \u0275\u0275nextContext();
+    \u0275\u0275property("labels", ctx_r1.demoLabels())("datasets", \u0275\u0275pureFunction2(6, _c3, \u0275\u0275pureFunction1(2, _c5, ctx_r1.maleData()), \u0275\u0275pureFunction1(4, _c6, ctx_r1.femaleData())));
   }
 }
 var OverviewComponent = class _OverviewComponent {
@@ -15519,9 +15611,10 @@ var OverviewComponent = class _OverviewComponent {
   occ = signal([], ...ngDevMode ? [{ debugName: "occ" }] : []);
   occPrevLast = signal(0, ...ngDevMode ? [{ debugName: "occPrevLast" }] : []);
   demo = signal(null, ...ngDevMode ? [{ debugName: "demo" }] : []);
+  loading = signal(false, ...ngDevMode ? [{ debugName: "loading" }] : []);
   error = signal("", ...ngDevMode ? [{ debugName: "error" }] : []);
   snapshot = signal(null, ...ngDevMode ? [{ debugName: "snapshot" }] : []);
-  live = computed(() => this.socket.liveOccupancy() ?? this.snapshot(), ...ngDevMode ? [{ debugName: "live" }] : []);
+  live = computed(() => this.socket.occupancyFor(this.site.selectedId()) ?? this.snapshot(), ...ngDevMode ? [{ debugName: "live" }] : []);
   liveDelta = computed(() => pct(this.live(), this.occPrevLast()), ...ngDevMode ? [{ debugName: "liveDelta" }] : []);
   footDelta = computed(() => pct(this.footfall(), this.footPrev()), ...ngDevMode ? [{ debugName: "footDelta" }] : []);
   dwellDelta = computed(() => pct(this.dwell(), this.dwellPrev()), ...ngDevMode ? [{ debugName: "dwellDelta" }] : []);
@@ -15543,9 +15636,10 @@ var OverviewComponent = class _OverviewComponent {
     const total = m + f;
     return total ? 100 - this.malePct() : 0;
   }, ...ngDevMode ? [{ debugName: "femalePct" }] : []);
+  hasDemoTotals = computed(() => (this.demo()?.male ?? 0) + (this.demo()?.female ?? 0) > 0, ...ngDevMode ? [{ debugName: "hasDemoTotals" }] : []);
   constructor() {
     effect(() => {
-      if (this.site.selectedId())
+      if (this.site.selected())
         untracked(() => this.load());
     });
   }
@@ -15567,21 +15661,24 @@ var OverviewComponent = class _OverviewComponent {
   load() {
     const seq = ++this.reqSeq;
     this.loadSub?.unsubscribe();
+    this.loading.set(true);
     this.error.set("");
     this.spinner.show("overviewSpinner");
     const t = this.api.today();
     const y = this.api.yesterday();
     this.loadSub = forkJoin({
       f: this.api.footfall(t),
-      fp: this.api.footfall(y),
+      fp: this.api.footfall(y).pipe(catchError(() => of(0))),
       d: this.api.dwell(t),
-      dp: this.api.dwell(y),
+      dp: this.api.dwell(y).pipe(catchError(() => of(0))),
       o: this.api.occupancy(t),
-      op: this.api.occupancy(y),
+      op: this.api.occupancy(y).pipe(catchError(() => of([]))),
       g: this.api.demographics(t)
     }).pipe(finalize(() => {
-      if (this.reqSeq === seq)
+      if (this.reqSeq === seq) {
+        this.loading.set(false);
         this.spinner.hide("overviewSpinner");
+      }
     })).subscribe({
       next: (r) => {
         this.footfall.set(r.f);
@@ -15592,19 +15689,17 @@ var OverviewComponent = class _OverviewComponent {
         this.occPrevLast.set(r.op.at(-1)?.v ?? 0);
         this.demo.set(r.g);
         const last = r.o.at(-1);
-        if (last)
-          this.snapshot.set(last.v);
+        this.snapshot.set(last ? Math.round(last.v) : null);
       },
       error: (e) => {
-        console.log("API error", e.url, e.status, e.error);
-        this.error.set("Could not load analytics.");
+        this.error.set(e?.status === 0 ? "Network error \u2014 unable to reach the analytics server." : "Could not load overview analytics.");
       }
     });
   }
   static \u0275fac = function OverviewComponent_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _OverviewComponent)();
   };
-  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _OverviewComponent, selectors: [["app-overview"]], decls: 110, vars: 58, consts: [[1, "page"], ["name", "overviewSpinner", "bdColor", "rgba(0, 0, 0, 0.72)", "size", "medium", "color", "#ffffff", "type", "ball-spin-clockwise", 3, "fullScreen"], [1, "spinner-label"], [1, "page-head"], ["type", "button", "title", "Refresh today's data", 1, "date-btn", 3, "click"], ["viewBox", "0 0 24 24", "fill", "none", "stroke", "currentColor", "stroke-width", "1.8", "stroke-linecap", "round", "stroke-linejoin", "round", "aria-hidden", "true"], ["x", "3", "y", "4", "width", "18", "height", "18", "rx", "3"], ["x1", "16", "y1", "2", "x2", "16", "y2", "6"], ["x1", "8", "y1", "2", "x2", "8", "y2", "6"], ["x1", "3", "y1", "10", "x2", "21", "y2", "10"], ["role", "alert", 1, "err"], [1, "section"], [1, "section-title"], [1, "occ-kpis"], [1, "card", "kpi-pair"], [1, "kpi-item"], [1, "kpi-label"], [1, "kpi-val"], [1, "kpi-trend"], ["viewBox", "0 0 20 14", "fill", "none", "stroke", "currentColor", "stroke-width", "1.8", "stroke-linecap", "round", "stroke-linejoin", "round", "aria-hidden", "true"], ["aria-hidden", "true", 1, "kpi-divider"], [1, "card", "kpi-single"], [1, "card", "chart-card"], [1, "card-head"], [1, "legend"], [1, "legend-item"], [1, "dot", "occ"], [1, "ch-line"], ["xLabel", "Time", "yLabel", "Count", 3, "labels", "datasets", "showLiveMarker"], [1, "demo-grid"], [1, "card", "demo-donut-card"], [1, "donut-wrap"], ["type", "doughnut", 3, "labels", "datasets"], [1, "donut-center"], [1, "donut-legend"], [1, "gender-row"], ["viewBox", "0 0 24 24", "fill", "currentColor", "aria-hidden", "true", 1, "person", "male"], ["cx", "12", "cy", "5.5", "r", "2.5"], ["d", "M9.5 9.5a2 2 0 0 0-2 2v4.5h2V21h5v-5h2v-4.5a2 2 0 0 0-2-2h-5z"], ["viewBox", "0 0 24 24", "fill", "currentColor", "aria-hidden", "true", 1, "person", "female"], ["d", "M9.5 9.5a2 2 0 0 0-1.9 1.4L6.2 16h3.3v5h5v-5h3.3l-1.4-5.1a2 2 0 0 0-1.9-1.4h-5z"], [1, "dot", "male"], [1, "dot", "female"], [1, "ch-demo"], ["xLabel", "Time", "yLabel", "Count", 3, "labels", "datasets"], ["type", "button", 3, "click"], ["points", "2 11 7 6 11 9 18 2"], ["points", "13 2 18 2 18 7"], ["points", "2 3 7 8 11 5 18 12"], ["points", "13 12 18 12 18 7"]], template: function OverviewComponent_Template(rf, ctx) {
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _OverviewComponent, selectors: [["app-overview"]], decls: 108, vars: 35, consts: [[1, "page"], ["name", "overviewSpinner", "bdColor", "rgba(0, 0, 0, 0.72)", "size", "medium", "color", "#ffffff", "type", "ball-spin-clockwise", 3, "fullScreen"], [1, "spinner-label"], [1, "page-head"], ["type", "button", "title", "Refresh today's data", 1, "date-btn", 3, "click"], ["viewBox", "0 0 24 24", "fill", "none", "stroke", "currentColor", "stroke-width", "1.8", "stroke-linecap", "round", "stroke-linejoin", "round", "aria-hidden", "true"], ["x", "3", "y", "4", "width", "18", "height", "18", "rx", "3"], ["x1", "16", "y1", "2", "x2", "16", "y2", "6"], ["x1", "8", "y1", "2", "x2", "8", "y2", "6"], ["x1", "3", "y1", "10", "x2", "21", "y2", "10"], ["role", "alert", 1, "err"], [1, "section"], [1, "section-title"], [1, "occ-kpis"], [1, "card", "kpi-pair"], [1, "kpi-item"], [1, "kpi-label"], [1, "kpi-val"], [1, "kpi-trend"], ["viewBox", "0 0 20 14", "fill", "none", "stroke", "currentColor", "stroke-width", "1.8", "stroke-linecap", "round", "stroke-linejoin", "round", "aria-hidden", "true"], ["aria-hidden", "true", 1, "kpi-divider"], [1, "card", "kpi-single"], [1, "card", "chart-card"], [1, "card-head"], [1, "legend"], [1, "legend-item"], [1, "dot", "occ"], [1, "ch-line"], [1, "empty-box"], ["xLabel", "Time", "yLabel", "Count", 3, "labels", "datasets", "showLiveMarker"], [1, "demo-grid"], [1, "card", "demo-donut-card"], [1, "donut-wrap"], [1, "donut-legend"], [1, "gender-row"], ["viewBox", "0 0 24 24", "fill", "currentColor", "aria-hidden", "true", 1, "person", "male"], ["cx", "12", "cy", "5.5", "r", "2.5"], ["d", "M9.5 9.5a2 2 0 0 0-2 2v4.5h2V21h5v-5h2v-4.5a2 2 0 0 0-2-2h-5z"], ["viewBox", "0 0 24 24", "fill", "currentColor", "aria-hidden", "true", 1, "person", "female"], ["d", "M9.5 9.5a2 2 0 0 0-1.9 1.4L6.2 16h3.3v5h5v-5h3.3l-1.4-5.1a2 2 0 0 0-1.9-1.4h-5z"], [1, "dot", "male"], [1, "dot", "female"], [1, "ch-demo"], ["xLabel", "Time", "yLabel", "Count", 3, "labels", "datasets"], ["type", "button", 3, "click"], ["points", "2 11 7 6 11 9 18 2"], ["points", "13 2 18 2 18 7"], ["points", "2 3 7 8 11 5 18 12"], ["points", "13 12 18 12 18 7"], ["viewBox", "0 0 24 24", "fill", "none", "stroke", "currentColor", "stroke-width", "1.6", "stroke-linecap", "round", "stroke-linejoin", "round", "aria-hidden", "true"], ["d", "M3 3v18h18"], ["d", "M7 15l4-4 4 2 5-6"], ["cx", "12", "cy", "12", "r", "9"], ["d", "M12 3v9l6 3"], ["type", "doughnut", 3, "labels", "datasets"], [1, "donut-center"], ["d", "M7 14l4-3 4 2 5-5"]], template: function OverviewComponent_Template(rf, ctx) {
     if (rf & 1) {
       \u0275\u0275elementStart(0, "div", 0)(1, "ngx-spinner", 1)(2, "p", 2);
       \u0275\u0275text(3, "Loading...");
@@ -15672,67 +15767,61 @@ var OverviewComponent = class _OverviewComponent {
       \u0275\u0275text(62, "Occupancy");
       \u0275\u0275elementEnd()()();
       \u0275\u0275elementStart(63, "div", 27);
-      \u0275\u0275element(64, "app-chart", 28);
+      \u0275\u0275conditionalCreate(64, OverviewComponent_Conditional_64_Template, 6, 1, "div", 28)(65, OverviewComponent_Conditional_65_Template, 1, 7, "app-chart", 29);
       \u0275\u0275elementEnd()()();
-      \u0275\u0275elementStart(65, "section", 11)(66, "h3", 12);
-      \u0275\u0275text(67, "Demographics");
+      \u0275\u0275elementStart(66, "section", 11)(67, "h3", 12);
+      \u0275\u0275text(68, "Demographics");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(68, "div", 29)(69, "div", 30)(70, "div", 23)(71, "h4");
-      \u0275\u0275text(72, "Chart of Demographics");
+      \u0275\u0275elementStart(69, "div", 30)(70, "div", 31)(71, "div", 23)(72, "h4");
+      \u0275\u0275text(73, "Chart of Demographics");
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(73, "div", 31);
-      \u0275\u0275element(74, "app-chart", 32);
-      \u0275\u0275elementStart(75, "div", 33)(76, "span");
-      \u0275\u0275text(77, "Total Crowd");
+      \u0275\u0275elementStart(74, "div", 32);
+      \u0275\u0275conditionalCreate(75, OverviewComponent_Conditional_75_Template, 6, 1, "div", 28)(76, OverviewComponent_Conditional_76_Template, 6, 11);
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(78, "strong");
-      \u0275\u0275text(79, "100%");
-      \u0275\u0275elementEnd()()();
-      \u0275\u0275elementStart(80, "div", 34)(81, "div", 35);
+      \u0275\u0275elementStart(77, "div", 33)(78, "div", 34);
       \u0275\u0275namespaceSVG();
-      \u0275\u0275elementStart(82, "svg", 36);
-      \u0275\u0275element(83, "circle", 37)(84, "path", 38);
+      \u0275\u0275elementStart(79, "svg", 35);
+      \u0275\u0275element(80, "circle", 36)(81, "path", 37);
       \u0275\u0275elementEnd();
       \u0275\u0275namespaceHTML();
-      \u0275\u0275elementStart(85, "span")(86, "strong");
-      \u0275\u0275text(87);
+      \u0275\u0275elementStart(82, "span")(83, "strong");
+      \u0275\u0275text(84);
       \u0275\u0275elementEnd();
-      \u0275\u0275text(88, " Males");
+      \u0275\u0275text(85, " Males");
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(89, "div", 35);
+      \u0275\u0275elementStart(86, "div", 34);
       \u0275\u0275namespaceSVG();
-      \u0275\u0275elementStart(90, "svg", 39);
-      \u0275\u0275element(91, "circle", 37)(92, "path", 40);
+      \u0275\u0275elementStart(87, "svg", 38);
+      \u0275\u0275element(88, "circle", 36)(89, "path", 39);
       \u0275\u0275elementEnd();
       \u0275\u0275namespaceHTML();
-      \u0275\u0275elementStart(93, "span")(94, "strong");
-      \u0275\u0275text(95);
+      \u0275\u0275elementStart(90, "span")(91, "strong");
+      \u0275\u0275text(92);
       \u0275\u0275elementEnd();
-      \u0275\u0275text(96, " Females");
+      \u0275\u0275text(93, " Females");
       \u0275\u0275elementEnd()()()();
-      \u0275\u0275elementStart(97, "div", 22)(98, "div", 23)(99, "h4");
-      \u0275\u0275text(100, "Demographics Analysis");
+      \u0275\u0275elementStart(94, "div", 22)(95, "div", 23)(96, "h4");
+      \u0275\u0275text(97, "Demographics Analysis");
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(101, "div", 24)(102, "span", 25);
+      \u0275\u0275elementStart(98, "div", 24)(99, "span", 25);
+      \u0275\u0275element(100, "i", 40);
+      \u0275\u0275text(101, "Male");
+      \u0275\u0275elementEnd();
+      \u0275\u0275elementStart(102, "span", 25);
       \u0275\u0275element(103, "i", 41);
-      \u0275\u0275text(104, "Male");
-      \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(105, "span", 25);
-      \u0275\u0275element(106, "i", 42);
-      \u0275\u0275text(107, "Female");
+      \u0275\u0275text(104, "Female");
       \u0275\u0275elementEnd()()();
-      \u0275\u0275elementStart(108, "div", 43);
-      \u0275\u0275element(109, "app-chart", 44);
+      \u0275\u0275elementStart(105, "div", 42);
+      \u0275\u0275conditionalCreate(106, OverviewComponent_Conditional_106_Template, 6, 1, "div", 28)(107, OverviewComponent_Conditional_107_Template, 1, 9, "app-chart", 43);
       \u0275\u0275elementEnd()()()()();
     }
     if (rf & 2) {
-      let tmp_21_0;
       \u0275\u0275advance();
       \u0275\u0275property("fullScreen", true);
       \u0275\u0275advance(14);
       \u0275\u0275conditional(ctx.error() ? 15 : -1);
       \u0275\u0275advance(10);
-      \u0275\u0275textInterpolate(ctx.live() === null ? "\u2014" : \u0275\u0275pipeBind1(26, 35, ctx.live()));
+      \u0275\u0275textInterpolate(ctx.live() === null ? "\u2014" : \u0275\u0275pipeBind1(26, 31, ctx.live()));
       \u0275\u0275advance(2);
       \u0275\u0275classProp("up", ctx.liveDelta() >= 0)("down", ctx.liveDelta() < 0);
       \u0275\u0275advance();
@@ -15740,7 +15829,7 @@ var OverviewComponent = class _OverviewComponent {
       \u0275\u0275advance(3);
       \u0275\u0275textInterpolate2("", ctx.abs(ctx.liveDelta()), "% ", ctx.liveDelta() >= 0 ? "More than yesterday" : "Less than yesterday");
       \u0275\u0275advance(6);
-      \u0275\u0275textInterpolate(ctx.footfall() === null ? "\u2014" : \u0275\u0275pipeBind1(38, 37, ctx.footfall()));
+      \u0275\u0275textInterpolate(ctx.footfall() === null ? "\u2014" : \u0275\u0275pipeBind1(38, 33, ctx.footfall()));
       \u0275\u0275advance(2);
       \u0275\u0275classProp("up", ctx.footDelta() >= 0)("down", ctx.footDelta() < 0);
       \u0275\u0275advance();
@@ -15756,17 +15845,17 @@ var OverviewComponent = class _OverviewComponent {
       \u0275\u0275advance(3);
       \u0275\u0275textInterpolate2("", ctx.abs(ctx.dwellDelta()), "% ", ctx.dwellDelta() >= 0 ? "More than yesterday" : "Less than yesterday");
       \u0275\u0275advance(10);
-      \u0275\u0275property("labels", ctx.occLabels())("datasets", \u0275\u0275pureFunction1(41, _c1, \u0275\u0275pureFunction1(39, _c02, ctx.occData())))("showLiveMarker", true);
-      \u0275\u0275advance(10);
-      \u0275\u0275property("labels", \u0275\u0275pureFunction0(43, _c2))("datasets", \u0275\u0275pureFunction1(49, _c1, \u0275\u0275pureFunction1(47, _c4, \u0275\u0275pureFunction2(44, _c3, ((tmp_21_0 = ctx.demo()) == null ? null : tmp_21_0.male) ?? 0, ((tmp_21_0 = ctx.demo()) == null ? null : tmp_21_0.female) ?? 0))));
-      \u0275\u0275advance(13);
+      \u0275\u0275conditional(!ctx.loading() && !ctx.occ().length ? 64 : 65);
+      \u0275\u0275advance(11);
+      \u0275\u0275conditional(!ctx.loading() && !ctx.hasDemoTotals() ? 75 : 76);
+      \u0275\u0275advance(9);
       \u0275\u0275textInterpolate1("", ctx.malePct(), "%");
       \u0275\u0275advance(8);
       \u0275\u0275textInterpolate1("", ctx.femalePct(), "%");
       \u0275\u0275advance(14);
-      \u0275\u0275property("labels", ctx.demoLabels())("datasets", \u0275\u0275pureFunction2(55, _c3, \u0275\u0275pureFunction1(51, _c5, ctx.maleData()), \u0275\u0275pureFunction1(53, _c6, ctx.femaleData())));
+      \u0275\u0275conditional(!ctx.loading() && !ctx.demoSeries().length ? 106 : 107);
     }
-  }, dependencies: [ChartComponent, NgxSpinnerComponent, DecimalPipe], styles: ["\n\n.page[_ngcontent-%COMP%] {\n  position: relative;\n  min-height: calc(100vh - 64px);\n  padding: 22px 24px 32px;\n  display: flex;\n  flex-direction: column;\n  gap: 20px;\n}\n.spinner-label[_ngcontent-%COMP%] {\n  margin: 14px 0 0;\n  font-size: 16px;\n  font-weight: 500;\n  color: #ffffff;\n}\n.page-head[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}\n.page-head[_ngcontent-%COMP%]   h2[_ngcontent-%COMP%] {\n  font-size: 20px;\n  font-weight: 600;\n  color: var(--text);\n}\n.date-btn[_ngcontent-%COMP%] {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 136px;\n  padding: 8px 14px;\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  background: #ffffff;\n  color: var(--text);\n  font-size: 13.5px;\n  font-weight: 500;\n}\n.date-btn[_ngcontent-%COMP%]   svg[_ngcontent-%COMP%] {\n  width: 16px;\n  height: 16px;\n  color: #374151;\n}\n.date-btn[_ngcontent-%COMP%]:hover {\n  background: #f9fafb;\n}\n.err[_ngcontent-%COMP%] {\n  margin: 0;\n  padding: 10px 14px;\n  border-radius: 8px;\n  background: #fef2f2;\n  color: var(--red);\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n.err[_ngcontent-%COMP%]   button[_ngcontent-%COMP%] {\n  border: 1px solid currentColor;\n  background: #ffffff;\n  color: var(--red);\n  border-radius: 6px;\n  padding: 4px 10px;\n  font-size: 12.5px;\n}\n.section[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n}\n.section-title[_ngcontent-%COMP%] {\n  font-size: 15.5px;\n  font-weight: 600;\n  color: var(--text);\n}\n.occ-kpis[_ngcontent-%COMP%] {\n  display: grid;\n  grid-template-columns: 2fr 1fr;\n  gap: 16px;\n}\n.kpi-pair[_ngcontent-%COMP%] {\n  display: grid;\n  grid-template-columns: 1fr auto 1fr;\n  align-items: center;\n  gap: 24px;\n  padding: 20px 24px;\n}\n.kpi-single[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  padding: 20px 24px;\n}\n.kpi-divider[_ngcontent-%COMP%] {\n  width: 1px;\n  height: 76px;\n  background: var(--line-soft);\n}\n.kpi-item[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  min-width: 0;\n}\n.kpi-label[_ngcontent-%COMP%] {\n  font-size: 13.5px;\n  font-weight: 600;\n  color: var(--text);\n}\n.kpi-val[_ngcontent-%COMP%] {\n  font-size: clamp(24px, 2.3vw, 29px);\n  font-weight: 700;\n  color: var(--text);\n  letter-spacing: -0.02em;\n  line-height: 1.15;\n}\n.kpi-trend[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 4px;\n  font-size: 12px;\n  color: var(--muted);\n}\n.kpi-trend[_ngcontent-%COMP%]   svg[_ngcontent-%COMP%] {\n  width: 18px;\n  height: 13px;\n}\n.kpi-trend.up[_ngcontent-%COMP%]   svg[_ngcontent-%COMP%] {\n  color: var(--up);\n}\n.kpi-trend.down[_ngcontent-%COMP%]   svg[_ngcontent-%COMP%] {\n  color: var(--down);\n}\n.chart-card[_ngcontent-%COMP%] {\n  padding: 18px 20px;\n}\n.card-head[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  margin-bottom: 12px;\n}\n.card-head[_ngcontent-%COMP%]   h4[_ngcontent-%COMP%] {\n  margin: 0;\n  font-size: 14.5px;\n  font-weight: 600;\n  color: var(--text);\n}\n.legend[_ngcontent-%COMP%] {\n  display: inline-flex;\n  align-items: center;\n  gap: 14px;\n}\n.legend-item[_ngcontent-%COMP%] {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 12px;\n  color: var(--text-2);\n}\n.legend-item[_ngcontent-%COMP%]   .dot[_ngcontent-%COMP%] {\n  width: 8px;\n  height: 8px;\n  border-radius: 50%;\n  display: inline-block;\n}\n.legend-item[_ngcontent-%COMP%]   .dot.occ[_ngcontent-%COMP%] {\n  background: var(--teal);\n}\n.legend-item[_ngcontent-%COMP%]   .dot.male[_ngcontent-%COMP%] {\n  background: var(--chart-male);\n}\n.legend-item[_ngcontent-%COMP%]   .dot.female[_ngcontent-%COMP%] {\n  background: var(--chart-female);\n}\n.ch-line[_ngcontent-%COMP%] {\n  height: 250px;\n}\n.demo-grid[_ngcontent-%COMP%] {\n  display: grid;\n  grid-template-columns: 310px 1fr;\n  gap: 16px;\n}\n.demo-donut-card[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  padding: 18px 20px;\n}\n.donut-wrap[_ngcontent-%COMP%] {\n  position: relative;\n  height: 190px;\n  width: 190px;\n  margin: 4px auto 12px;\n}\n.donut-wrap[_ngcontent-%COMP%]     .wrap {\n  min-height: 190px;\n}\n.donut-center[_ngcontent-%COMP%] {\n  position: absolute;\n  inset: 0;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  pointer-events: none;\n  gap: 2px;\n}\n.donut-center[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  font-size: 11px;\n  color: var(--muted);\n}\n.donut-center[_ngcontent-%COMP%]   strong[_ngcontent-%COMP%] {\n  font-size: 17px;\n  font-weight: 700;\n  color: var(--text);\n}\n.donut-legend[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  margin-top: 6px;\n}\n.gender-row[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font-size: 13px;\n  color: var(--text-2);\n}\n.gender-row[_ngcontent-%COMP%]   strong[_ngcontent-%COMP%] {\n  color: var(--text);\n  font-weight: 700;\n}\n.gender-row[_ngcontent-%COMP%]   .person[_ngcontent-%COMP%] {\n  width: 18px;\n  height: 18px;\n  flex-shrink: 0;\n}\n.gender-row[_ngcontent-%COMP%]   .person.male[_ngcontent-%COMP%] {\n  color: var(--chart-male);\n}\n.gender-row[_ngcontent-%COMP%]   .person.female[_ngcontent-%COMP%] {\n  color: var(--chart-female);\n}\n.ch-demo[_ngcontent-%COMP%] {\n  height: 270px;\n}\n@media (max-width: 1024px) {\n  .occ-kpis[_ngcontent-%COMP%] {\n    grid-template-columns: 1fr;\n  }\n  .demo-grid[_ngcontent-%COMP%] {\n    grid-template-columns: 1fr;\n  }\n}\n@media (max-width: 640px) {\n  .page[_ngcontent-%COMP%] {\n    padding: 16px 14px 24px;\n  }\n  .kpi-pair[_ngcontent-%COMP%] {\n    grid-template-columns: 1fr;\n    gap: 16px;\n  }\n  .kpi-divider[_ngcontent-%COMP%] {\n    width: 100%;\n    height: 1px;\n  }\n}\n/*# sourceMappingURL=overview.css.map */"] });
+  }, dependencies: [ChartComponent, NgxSpinnerComponent, DecimalPipe], styles: ["\n\n.page[_ngcontent-%COMP%] {\n  position: relative;\n  min-height: calc(100vh - 64px);\n  padding: 22px 24px 32px;\n  display: flex;\n  flex-direction: column;\n  gap: 20px;\n}\n.spinner-label[_ngcontent-%COMP%] {\n  margin: 14px 0 0;\n  font-size: 16px;\n  font-weight: 500;\n  color: #ffffff;\n}\n.page-head[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}\n.page-head[_ngcontent-%COMP%]   h2[_ngcontent-%COMP%] {\n  font-size: 20px;\n  font-weight: 600;\n  color: var(--text);\n}\n.date-btn[_ngcontent-%COMP%] {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 136px;\n  padding: 8px 14px;\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  background: #ffffff;\n  color: var(--text);\n  font-size: 13.5px;\n  font-weight: 500;\n}\n.date-btn[_ngcontent-%COMP%]   svg[_ngcontent-%COMP%] {\n  width: 16px;\n  height: 16px;\n  color: #374151;\n}\n.date-btn[_ngcontent-%COMP%]:hover {\n  background: #f9fafb;\n}\n.err[_ngcontent-%COMP%] {\n  margin: 0;\n  padding: 10px 14px;\n  border-radius: 8px;\n  background: #fef2f2;\n  color: var(--red);\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n.err[_ngcontent-%COMP%]   button[_ngcontent-%COMP%] {\n  border: 1px solid currentColor;\n  background: #ffffff;\n  color: var(--red);\n  border-radius: 6px;\n  padding: 4px 10px;\n  font-size: 12.5px;\n}\n.section[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n}\n.section-title[_ngcontent-%COMP%] {\n  font-size: 15.5px;\n  font-weight: 600;\n  color: var(--text);\n}\n.occ-kpis[_ngcontent-%COMP%] {\n  display: grid;\n  grid-template-columns: 2fr 1fr;\n  gap: 16px;\n}\n.kpi-pair[_ngcontent-%COMP%] {\n  display: grid;\n  grid-template-columns: 1fr auto 1fr;\n  align-items: center;\n  gap: 24px;\n  padding: 20px 24px;\n}\n.kpi-single[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  padding: 20px 24px;\n}\n.kpi-divider[_ngcontent-%COMP%] {\n  width: 1px;\n  height: 76px;\n  background: var(--line-soft);\n}\n.kpi-item[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  min-width: 0;\n}\n.kpi-label[_ngcontent-%COMP%] {\n  font-size: 13.5px;\n  font-weight: 600;\n  color: var(--text);\n}\n.kpi-val[_ngcontent-%COMP%] {\n  font-size: clamp(24px, 2.3vw, 29px);\n  font-weight: 700;\n  color: var(--text);\n  letter-spacing: -0.02em;\n  line-height: 1.15;\n}\n.kpi-trend[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 4px;\n  font-size: 12px;\n  color: var(--muted);\n}\n.kpi-trend[_ngcontent-%COMP%]   svg[_ngcontent-%COMP%] {\n  width: 18px;\n  height: 13px;\n}\n.kpi-trend.up[_ngcontent-%COMP%]   svg[_ngcontent-%COMP%] {\n  color: var(--up);\n}\n.kpi-trend.down[_ngcontent-%COMP%]   svg[_ngcontent-%COMP%] {\n  color: var(--down);\n}\n.chart-card[_ngcontent-%COMP%] {\n  padding: 18px 20px;\n}\n.card-head[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  margin-bottom: 12px;\n}\n.card-head[_ngcontent-%COMP%]   h4[_ngcontent-%COMP%] {\n  margin: 0;\n  font-size: 14.5px;\n  font-weight: 600;\n  color: var(--text);\n}\n.legend[_ngcontent-%COMP%] {\n  display: inline-flex;\n  align-items: center;\n  gap: 14px;\n}\n.legend-item[_ngcontent-%COMP%] {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 12px;\n  color: var(--text-2);\n}\n.legend-item[_ngcontent-%COMP%]   .dot[_ngcontent-%COMP%] {\n  width: 8px;\n  height: 8px;\n  border-radius: 50%;\n  display: inline-block;\n}\n.legend-item[_ngcontent-%COMP%]   .dot.occ[_ngcontent-%COMP%] {\n  background: var(--teal);\n}\n.legend-item[_ngcontent-%COMP%]   .dot.male[_ngcontent-%COMP%] {\n  background: var(--chart-male);\n}\n.legend-item[_ngcontent-%COMP%]   .dot.female[_ngcontent-%COMP%] {\n  background: var(--chart-female);\n}\n.ch-line[_ngcontent-%COMP%] {\n  height: 250px;\n}\n.demo-grid[_ngcontent-%COMP%] {\n  display: grid;\n  grid-template-columns: 310px 1fr;\n  gap: 16px;\n}\n.demo-donut-card[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  padding: 18px 20px;\n}\n.donut-wrap[_ngcontent-%COMP%] {\n  position: relative;\n  height: 190px;\n  width: 190px;\n  margin: 4px auto 12px;\n}\n.donut-wrap[_ngcontent-%COMP%]     .wrap {\n  min-height: 190px;\n}\n.donut-center[_ngcontent-%COMP%] {\n  position: absolute;\n  inset: 0;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  pointer-events: none;\n  gap: 2px;\n}\n.donut-center[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {\n  font-size: 11px;\n  color: var(--muted);\n}\n.donut-center[_ngcontent-%COMP%]   strong[_ngcontent-%COMP%] {\n  font-size: 17px;\n  font-weight: 700;\n  color: var(--text);\n}\n.donut-legend[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  margin-top: 6px;\n}\n.gender-row[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font-size: 13px;\n  color: var(--text-2);\n}\n.gender-row[_ngcontent-%COMP%]   strong[_ngcontent-%COMP%] {\n  color: var(--text);\n  font-weight: 700;\n}\n.gender-row[_ngcontent-%COMP%]   .person[_ngcontent-%COMP%] {\n  width: 18px;\n  height: 18px;\n  flex-shrink: 0;\n}\n.gender-row[_ngcontent-%COMP%]   .person.male[_ngcontent-%COMP%] {\n  color: var(--chart-male);\n}\n.gender-row[_ngcontent-%COMP%]   .person.female[_ngcontent-%COMP%] {\n  color: var(--chart-female);\n}\n.ch-demo[_ngcontent-%COMP%] {\n  height: 270px;\n}\n.empty-box[_ngcontent-%COMP%] {\n  height: 100%;\n  min-height: 180px;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  text-align: center;\n  color: var(--muted);\n  padding: 16px;\n}\n.empty-box[_ngcontent-%COMP%]   svg[_ngcontent-%COMP%] {\n  width: 28px;\n  height: 28px;\n  opacity: 0.55;\n}\n.empty-box[_ngcontent-%COMP%]   p[_ngcontent-%COMP%] {\n  margin: 0;\n  font-size: 13px;\n}\n@media (max-width: 1024px) {\n  .occ-kpis[_ngcontent-%COMP%] {\n    grid-template-columns: 1fr;\n  }\n  .demo-grid[_ngcontent-%COMP%] {\n    grid-template-columns: 1fr;\n  }\n}\n@media (max-width: 640px) {\n  .page[_ngcontent-%COMP%] {\n    padding: 16px 14px 24px;\n  }\n  .kpi-pair[_ngcontent-%COMP%] {\n    grid-template-columns: 1fr;\n    gap: 16px;\n  }\n  .kpi-divider[_ngcontent-%COMP%] {\n    width: 100%;\n    height: 1px;\n  }\n}\n/*# sourceMappingURL=overview.css.map */"] });
 };
 (() => {
   (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(OverviewComponent, [{
@@ -15876,13 +15965,23 @@ var OverviewComponent = class _OverviewComponent {
         </div>
       </div>
       <div class="ch-line">
-        <app-chart
-          [labels]="occLabels()"
-          [datasets]="[{ label: 'Occupancy', data: occData(), color: '#5c9895', fill: true }]"
-          xLabel="Time"
-          yLabel="Count"
-          [showLiveMarker]="true"
-        />
+        @if (!loading() && !occ().length) {
+          <div class="empty-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 3v18h18" />
+              <path d="M7 15l4-4 4 2 5-6" />
+            </svg>
+            <p>{{ error() ? 'Occupancy chart unavailable.' : 'No occupancy data for today yet.' }}</p>
+          </div>
+        } @else {
+          <app-chart
+            [labels]="occLabels()"
+            [datasets]="[{ label: 'Occupancy', data: occData(), color: '#5c9895', fill: true }]"
+            xLabel="Time"
+            yLabel="Count"
+            [showLiveMarker]="true"
+          />
+        }
       </div>
     </div>
   </section>
@@ -15897,15 +15996,25 @@ var OverviewComponent = class _OverviewComponent {
         </div>
 
         <div class="donut-wrap">
-          <app-chart
-            type="doughnut"
-            [labels]="['Male', 'Female']"
-            [datasets]="[{ label: '', data: [demo()?.male ?? 0, demo()?.female ?? 0], color: '#78a7a5|#b5dedc' }]"
-          />
-          <div class="donut-center">
-            <span>Total Crowd</span>
-            <strong>100%</strong>
-          </div>
+          @if (!loading() && !hasDemoTotals()) {
+            <div class="empty-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 3v9l6 3" />
+              </svg>
+              <p>{{ error() ? 'Demographics unavailable.' : 'No demographic data yet.' }}</p>
+            </div>
+          } @else {
+            <app-chart
+              type="doughnut"
+              [labels]="['Male', 'Female']"
+              [datasets]="[{ label: '', data: [demo()?.male ?? 0, demo()?.female ?? 0], color: '#78a7a5|#b5dedc' }]"
+            />
+            <div class="donut-center">
+              <span>Total Crowd</span>
+              <strong>{{ hasDemoTotals() ? '100%' : '0%' }}</strong>
+            </div>
+          }
         </div>
 
         <div class="donut-legend">
@@ -15935,21 +16044,31 @@ var OverviewComponent = class _OverviewComponent {
           </div>
         </div>
         <div class="ch-demo">
-          <app-chart
-            [labels]="demoLabels()"
-            [datasets]="[
-              { label: 'Male', data: maleData(), color: '#78a7a5', fill: true },
-              { label: 'Female', data: femaleData(), color: '#b5dedc', fill: true }
-            ]"
-            xLabel="Time"
-            yLabel="Count"
-          />
+          @if (!loading() && !demoSeries().length) {
+            <div class="empty-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 3v18h18" />
+                <path d="M7 14l4-3 4 2 5-5" />
+              </svg>
+              <p>{{ error() ? 'Demographics timeline unavailable.' : 'No demographics trend for today yet.' }}</p>
+            </div>
+          } @else {
+            <app-chart
+              [labels]="demoLabels()"
+              [datasets]="[
+                { label: 'Male', data: maleData(), color: '#78a7a5', fill: true },
+                { label: 'Female', data: femaleData(), color: '#b5dedc', fill: true }
+              ]"
+              xLabel="Time"
+              yLabel="Count"
+            />
+          }
         </div>
       </div>
     </div>
   </section>
 </div>
-`, styles: ["/* src/app/pages/overview/overview.scss */\n.page {\n  position: relative;\n  min-height: calc(100vh - 64px);\n  padding: 22px 24px 32px;\n  display: flex;\n  flex-direction: column;\n  gap: 20px;\n}\n.spinner-label {\n  margin: 14px 0 0;\n  font-size: 16px;\n  font-weight: 500;\n  color: #ffffff;\n}\n.page-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}\n.page-head h2 {\n  font-size: 20px;\n  font-weight: 600;\n  color: var(--text);\n}\n.date-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 136px;\n  padding: 8px 14px;\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  background: #ffffff;\n  color: var(--text);\n  font-size: 13.5px;\n  font-weight: 500;\n}\n.date-btn svg {\n  width: 16px;\n  height: 16px;\n  color: #374151;\n}\n.date-btn:hover {\n  background: #f9fafb;\n}\n.err {\n  margin: 0;\n  padding: 10px 14px;\n  border-radius: 8px;\n  background: #fef2f2;\n  color: var(--red);\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n.err button {\n  border: 1px solid currentColor;\n  background: #ffffff;\n  color: var(--red);\n  border-radius: 6px;\n  padding: 4px 10px;\n  font-size: 12.5px;\n}\n.section {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n}\n.section-title {\n  font-size: 15.5px;\n  font-weight: 600;\n  color: var(--text);\n}\n.occ-kpis {\n  display: grid;\n  grid-template-columns: 2fr 1fr;\n  gap: 16px;\n}\n.kpi-pair {\n  display: grid;\n  grid-template-columns: 1fr auto 1fr;\n  align-items: center;\n  gap: 24px;\n  padding: 20px 24px;\n}\n.kpi-single {\n  display: flex;\n  align-items: center;\n  padding: 20px 24px;\n}\n.kpi-divider {\n  width: 1px;\n  height: 76px;\n  background: var(--line-soft);\n}\n.kpi-item {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  min-width: 0;\n}\n.kpi-label {\n  font-size: 13.5px;\n  font-weight: 600;\n  color: var(--text);\n}\n.kpi-val {\n  font-size: clamp(24px, 2.3vw, 29px);\n  font-weight: 700;\n  color: var(--text);\n  letter-spacing: -0.02em;\n  line-height: 1.15;\n}\n.kpi-trend {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 4px;\n  font-size: 12px;\n  color: var(--muted);\n}\n.kpi-trend svg {\n  width: 18px;\n  height: 13px;\n}\n.kpi-trend.up svg {\n  color: var(--up);\n}\n.kpi-trend.down svg {\n  color: var(--down);\n}\n.chart-card {\n  padding: 18px 20px;\n}\n.card-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  margin-bottom: 12px;\n}\n.card-head h4 {\n  margin: 0;\n  font-size: 14.5px;\n  font-weight: 600;\n  color: var(--text);\n}\n.legend {\n  display: inline-flex;\n  align-items: center;\n  gap: 14px;\n}\n.legend-item {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 12px;\n  color: var(--text-2);\n}\n.legend-item .dot {\n  width: 8px;\n  height: 8px;\n  border-radius: 50%;\n  display: inline-block;\n}\n.legend-item .dot.occ {\n  background: var(--teal);\n}\n.legend-item .dot.male {\n  background: var(--chart-male);\n}\n.legend-item .dot.female {\n  background: var(--chart-female);\n}\n.ch-line {\n  height: 250px;\n}\n.demo-grid {\n  display: grid;\n  grid-template-columns: 310px 1fr;\n  gap: 16px;\n}\n.demo-donut-card {\n  display: flex;\n  flex-direction: column;\n  padding: 18px 20px;\n}\n.donut-wrap {\n  position: relative;\n  height: 190px;\n  width: 190px;\n  margin: 4px auto 12px;\n}\n.donut-wrap ::ng-deep .wrap {\n  min-height: 190px;\n}\n.donut-center {\n  position: absolute;\n  inset: 0;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  pointer-events: none;\n  gap: 2px;\n}\n.donut-center span {\n  font-size: 11px;\n  color: var(--muted);\n}\n.donut-center strong {\n  font-size: 17px;\n  font-weight: 700;\n  color: var(--text);\n}\n.donut-legend {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  margin-top: 6px;\n}\n.gender-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font-size: 13px;\n  color: var(--text-2);\n}\n.gender-row strong {\n  color: var(--text);\n  font-weight: 700;\n}\n.gender-row .person {\n  width: 18px;\n  height: 18px;\n  flex-shrink: 0;\n}\n.gender-row .person.male {\n  color: var(--chart-male);\n}\n.gender-row .person.female {\n  color: var(--chart-female);\n}\n.ch-demo {\n  height: 270px;\n}\n@media (max-width: 1024px) {\n  .occ-kpis {\n    grid-template-columns: 1fr;\n  }\n  .demo-grid {\n    grid-template-columns: 1fr;\n  }\n}\n@media (max-width: 640px) {\n  .page {\n    padding: 16px 14px 24px;\n  }\n  .kpi-pair {\n    grid-template-columns: 1fr;\n    gap: 16px;\n  }\n  .kpi-divider {\n    width: 100%;\n    height: 1px;\n  }\n}\n/*# sourceMappingURL=overview.css.map */\n"] }]
+`, styles: ["/* src/app/pages/overview/overview.scss */\n.page {\n  position: relative;\n  min-height: calc(100vh - 64px);\n  padding: 22px 24px 32px;\n  display: flex;\n  flex-direction: column;\n  gap: 20px;\n}\n.spinner-label {\n  margin: 14px 0 0;\n  font-size: 16px;\n  font-weight: 500;\n  color: #ffffff;\n}\n.page-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}\n.page-head h2 {\n  font-size: 20px;\n  font-weight: 600;\n  color: var(--text);\n}\n.date-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 136px;\n  padding: 8px 14px;\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  background: #ffffff;\n  color: var(--text);\n  font-size: 13.5px;\n  font-weight: 500;\n}\n.date-btn svg {\n  width: 16px;\n  height: 16px;\n  color: #374151;\n}\n.date-btn:hover {\n  background: #f9fafb;\n}\n.err {\n  margin: 0;\n  padding: 10px 14px;\n  border-radius: 8px;\n  background: #fef2f2;\n  color: var(--red);\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n.err button {\n  border: 1px solid currentColor;\n  background: #ffffff;\n  color: var(--red);\n  border-radius: 6px;\n  padding: 4px 10px;\n  font-size: 12.5px;\n}\n.section {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n}\n.section-title {\n  font-size: 15.5px;\n  font-weight: 600;\n  color: var(--text);\n}\n.occ-kpis {\n  display: grid;\n  grid-template-columns: 2fr 1fr;\n  gap: 16px;\n}\n.kpi-pair {\n  display: grid;\n  grid-template-columns: 1fr auto 1fr;\n  align-items: center;\n  gap: 24px;\n  padding: 20px 24px;\n}\n.kpi-single {\n  display: flex;\n  align-items: center;\n  padding: 20px 24px;\n}\n.kpi-divider {\n  width: 1px;\n  height: 76px;\n  background: var(--line-soft);\n}\n.kpi-item {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  min-width: 0;\n}\n.kpi-label {\n  font-size: 13.5px;\n  font-weight: 600;\n  color: var(--text);\n}\n.kpi-val {\n  font-size: clamp(24px, 2.3vw, 29px);\n  font-weight: 700;\n  color: var(--text);\n  letter-spacing: -0.02em;\n  line-height: 1.15;\n}\n.kpi-trend {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 4px;\n  font-size: 12px;\n  color: var(--muted);\n}\n.kpi-trend svg {\n  width: 18px;\n  height: 13px;\n}\n.kpi-trend.up svg {\n  color: var(--up);\n}\n.kpi-trend.down svg {\n  color: var(--down);\n}\n.chart-card {\n  padding: 18px 20px;\n}\n.card-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  margin-bottom: 12px;\n}\n.card-head h4 {\n  margin: 0;\n  font-size: 14.5px;\n  font-weight: 600;\n  color: var(--text);\n}\n.legend {\n  display: inline-flex;\n  align-items: center;\n  gap: 14px;\n}\n.legend-item {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 12px;\n  color: var(--text-2);\n}\n.legend-item .dot {\n  width: 8px;\n  height: 8px;\n  border-radius: 50%;\n  display: inline-block;\n}\n.legend-item .dot.occ {\n  background: var(--teal);\n}\n.legend-item .dot.male {\n  background: var(--chart-male);\n}\n.legend-item .dot.female {\n  background: var(--chart-female);\n}\n.ch-line {\n  height: 250px;\n}\n.demo-grid {\n  display: grid;\n  grid-template-columns: 310px 1fr;\n  gap: 16px;\n}\n.demo-donut-card {\n  display: flex;\n  flex-direction: column;\n  padding: 18px 20px;\n}\n.donut-wrap {\n  position: relative;\n  height: 190px;\n  width: 190px;\n  margin: 4px auto 12px;\n}\n.donut-wrap ::ng-deep .wrap {\n  min-height: 190px;\n}\n.donut-center {\n  position: absolute;\n  inset: 0;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  pointer-events: none;\n  gap: 2px;\n}\n.donut-center span {\n  font-size: 11px;\n  color: var(--muted);\n}\n.donut-center strong {\n  font-size: 17px;\n  font-weight: 700;\n  color: var(--text);\n}\n.donut-legend {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  margin-top: 6px;\n}\n.gender-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font-size: 13px;\n  color: var(--text-2);\n}\n.gender-row strong {\n  color: var(--text);\n  font-weight: 700;\n}\n.gender-row .person {\n  width: 18px;\n  height: 18px;\n  flex-shrink: 0;\n}\n.gender-row .person.male {\n  color: var(--chart-male);\n}\n.gender-row .person.female {\n  color: var(--chart-female);\n}\n.ch-demo {\n  height: 270px;\n}\n.empty-box {\n  height: 100%;\n  min-height: 180px;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  text-align: center;\n  color: var(--muted);\n  padding: 16px;\n}\n.empty-box svg {\n  width: 28px;\n  height: 28px;\n  opacity: 0.55;\n}\n.empty-box p {\n  margin: 0;\n  font-size: 13px;\n}\n@media (max-width: 1024px) {\n  .occ-kpis {\n    grid-template-columns: 1fr;\n  }\n  .demo-grid {\n    grid-template-columns: 1fr;\n  }\n}\n@media (max-width: 640px) {\n  .page {\n    padding: 16px 14px 24px;\n  }\n  .kpi-pair {\n    grid-template-columns: 1fr;\n    gap: 16px;\n  }\n  .kpi-divider {\n    width: 100%;\n    height: 1px;\n  }\n}\n/*# sourceMappingURL=overview.css.map */\n"] }]
   }], () => [], null);
 })();
 (() => {
@@ -15960,4 +16079,4 @@ var hour = (t, timeZone) => new Date(t).toLocaleTimeString("en-GB", { hour: "2-d
 export {
   OverviewComponent
 };
-//# sourceMappingURL=chunk-T73N67ZA.js.map
+//# sourceMappingURL=chunk-ZTJJUVUE.js.map

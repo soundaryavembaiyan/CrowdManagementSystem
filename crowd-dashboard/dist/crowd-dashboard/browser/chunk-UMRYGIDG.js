@@ -1,6 +1,6 @@
 import {
   SiteService
-} from "./chunk-RRIL2V6H.js";
+} from "./chunk-5BPRHDYR.js";
 import {
   API_BASE,
   HttpClient,
@@ -14,7 +14,7 @@ import {
   of,
   setClassMetadata,
   ɵɵdefineInjectable
-} from "./chunk-7Q4S6LA7.js";
+} from "./chunk-MX3NPXBE.js";
 
 // src/app/core/analytics.service.ts
 var toMs = (v) => {
@@ -68,7 +68,7 @@ var AnalyticsService = class _AnalyticsService {
   occupancy(r) {
     if (USE_MOCK)
       return of(mockSeries(r).map((p) => ({ t: p.t, v: p.occ }))).pipe(delay(400));
-    return this.post("occupancy", r).pipe(map((x) => list(x).map((p) => ({ t: toMs(p.time ?? p.timestamp ?? p.t ?? p.hour ?? p.bucket) ?? 0, v: firstNum(p, ["occupancy", "count", "value", "avg"]) })).filter((p) => p.t && !isNaN(p.v))));
+    return this.post("occupancy", r).pipe(map((x) => list(x).map((p) => ({ t: toMs(p.utc ?? p.time ?? p.timestamp ?? p.t ?? p.hour ?? p.bucket) ?? 0, v: firstNum(p, ["occupancy", "count", "value", "avg"]) })).filter((p) => p.t && !isNaN(p.v))));
   }
   demographics(r) {
     if (USE_MOCK) {
@@ -77,7 +77,7 @@ var AnalyticsService = class _AnalyticsService {
     }
     return this.post("demographics", r).pipe(map((x) => {
       const s = list(x.series ?? x.timeseries ?? x).map((p) => ({
-        t: toMs(p.time ?? p.timestamp ?? p.t ?? p.hour ?? p.bucket) ?? 0,
+        t: toMs(p.utc ?? p.time ?? p.timestamp ?? p.t ?? p.hour ?? p.bucket) ?? 0,
         male: Number(p.male ?? p.Male ?? 0),
         female: Number(p.female ?? p.Female ?? 0)
       })).filter((p) => p.t);
@@ -163,4 +163,4 @@ function mockEntries(page, limit) {
 export {
   AnalyticsService
 };
-//# sourceMappingURL=chunk-NFP4C5KY.js.map
+//# sourceMappingURL=chunk-UMRYGIDG.js.map

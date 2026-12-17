@@ -1,6 +1,6 @@
 import {
   AuthService
-} from "./chunk-LNUHN45A.js";
+} from "./chunk-4G2IIR6P.js";
 import {
   Injectable,
   SOCKET_URL,
@@ -14,7 +14,7 @@ import {
   setClassMetadata,
   signal,
   ɵɵdefineInjectable
-} from "./chunk-7Q4S6LA7.js";
+} from "./chunk-MX3NPXBE.js";
 
 // node_modules/ms/index.js
 var require_ms = __commonJS({
@@ -3868,44 +3868,70 @@ Object.assign(lookup2, {
 var SocketService = class _SocketService {
   auth = inject(AuthService);
   socket;
+  mockTimer;
   liveOccupancy = signal(null, ...ngDevMode ? [{ debugName: "liveOccupancy" }] : []);
+  siteOccupancy = signal({}, ...ngDevMode ? [{ debugName: "siteOccupancy" }] : []);
   alerts = signal([], ...ngDevMode ? [{ debugName: "alerts" }] : []);
   connected = signal(false, ...ngDevMode ? [{ debugName: "connected" }] : []);
   seq = 0;
+  occupancyFor(siteId) {
+    if (!siteId)
+      return this.liveOccupancy();
+    return this.siteOccupancy()[siteId] ?? null;
+  }
   connect() {
     if (this.socket || USE_MOCK) {
-      if (USE_MOCK)
+      if (USE_MOCK && !this.mockTimer)
         this.mock();
       return;
     }
-    this.socket = lookup2(SOCKET_URL, { transports: ["websocket"], auth: { token: this.auth.token() } });
+    this.socket = lookup2(SOCKET_URL, {
+      transports: ["websocket"],
+      auth: { token: this.auth.token() }
+    });
     this.socket.on("connect", () => this.connected.set(true));
     this.socket.on("disconnect", () => this.connected.set(false));
     this.socket.on("live_occupancy", (d) => {
-      const n = typeof d === "number" ? d : d?.occupancy ?? d?.count ?? d?.liveOccupancy ?? d?.currentOccupancy;
-      if (typeof n === "number")
+      const n = typeof d === "number" ? d : d?.siteOccupancy ?? d?.occupancy ?? d?.count ?? d?.liveOccupancy ?? d?.currentOccupancy;
+      if (typeof n === "number") {
         this.liveOccupancy.set(n);
+        if (d?.siteId) {
+          this.siteOccupancy.update((map) => __spreadProps(__spreadValues({}, map), { [d.siteId]: n }));
+        }
+      }
     });
     this.socket.on("alert", (d) => this.push({
-      action: d?.action ?? d?.type ?? "entry",
+      action: d?.direction ?? d?.action ?? d?.type ?? "entry",
+      person: d?.personName ?? d?.name,
       zone: d?.zone ?? d?.zoneName ?? "-",
       site: d?.site ?? d?.siteName ?? "-",
+      siteId: d?.siteId,
       severity: String(d?.severity ?? "info").toLowerCase()
-    }));
+    }, typeof d?.ts === "number" ? d.ts : Date.now()));
   }
   disconnect() {
+    if (this.mockTimer) {
+      clearInterval(this.mockTimer);
+      this.mockTimer = void 0;
+    }
     this.socket?.disconnect();
     this.socket = void 0;
     this.connected.set(false);
+    this.liveOccupancy.set(null);
+    this.siteOccupancy.set({});
+    this.alerts.set([]);
   }
-  push(a) {
-    this.alerts.update((l) => [__spreadProps(__spreadValues({}, a), { id: ++this.seq, at: Date.now() }), ...l].slice(0, 30));
+  push(a, at = Date.now()) {
+    this.alerts.update((l) => [__spreadProps(__spreadValues({}, a), { id: ++this.seq, at }), ...l].slice(0, 30));
   }
   mock() {
     this.liveOccupancy.set(212);
+    this.siteOccupancy.set({ MOCK: 212 });
     this.connected.set(true);
-    setInterval(() => {
-      this.liveOccupancy.update((v) => Math.max(0, (v ?? 200) + Math.round((Math.random() - 0.45) * 6)));
+    this.mockTimer = setInterval(() => {
+      const nextVal = Math.max(0, (this.liveOccupancy() ?? 200) + Math.round((Math.random() - 0.45) * 6));
+      this.liveOccupancy.set(nextVal);
+      this.siteOccupancy.update((m) => __spreadProps(__spreadValues({}, m), { MOCK: nextVal }));
       this.push({
         action: Math.random() > 0.5 ? "entry" : "exit",
         zone: ["Lobby", "Food court", "Level 2"][this.seq % 3],
@@ -3929,4 +3955,4 @@ var SocketService = class _SocketService {
 export {
   SocketService
 };
-//# sourceMappingURL=chunk-DJHBDQN3.js.map
+//# sourceMappingURL=chunk-EPTSXFXT.js.map

@@ -1,5 +1,5 @@
 import { Component, OnDestroy, computed, effect, inject, signal, untracked } from '@angular/core';
-import { DatePipe, TitleCasePipe } from '@angular/common';
+import { TitleCasePipe } from '@angular/common';
 import { Subscription, finalize } from 'rxjs';
 import { NgxSpinnerComponent, NgxSpinnerService } from 'ngx-spinner';
 import { AnalyticsService, Entry } from '../../core/analytics.service';
@@ -7,7 +7,7 @@ import { SiteService } from '../../core/site.service';
 
 @Component({
   selector: 'app-entries',
-  imports: [DatePipe, TitleCasePipe, NgxSpinnerComponent],
+  imports: [TitleCasePipe, NgxSpinnerComponent],
   templateUrl: './entries.html',
   styleUrl: './entries.scss'
 })
@@ -38,7 +38,7 @@ export class EntriesComponent implements OnDestroy {
 
   constructor() {
     effect(() => {
-      if (this.site.selectedId()) {
+      if (this.site.selected()) {
         untracked(() => {
           this.page.set(1);
           this.load();
@@ -51,6 +51,16 @@ export class EntriesComponent implements OnDestroy {
     if (p < 1 || p > this.pages() || p === this.page() || this.loading()) return;
     this.page.set(p);
     this.load();
+  }
+
+  formatTime(ts: number | null): string {
+    if (!ts) return '--';
+    return new Intl.DateTimeFormat('en-US', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+      timeZone: this.site.selected()?.timezone
+    }).format(ts);
   }
 
   initialFor(name: string): string {
@@ -87,9 +97,15 @@ export class EntriesComponent implements OnDestroy {
           this.total.set(r.total);
           this.loading.set(false);
         },
-        error: () => {
+        error: e => {
           this.loading.set(false);
-          this.error.set('Could not load entries.');
+          this.rows.set([]);
+          this.total.set(0);
+          this.error.set(
+            e?.status === 0
+              ? 'Network error — unable to reach the server.'
+              : 'Could not load crowd entries.'
+          );
         }
       });
   }

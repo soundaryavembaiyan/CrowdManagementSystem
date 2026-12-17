@@ -49,16 +49,30 @@
                 </div>
               </td>
               <td>{{ e.gender === '-' ? '-' : (e.gender | titlecase) }}</td>
-              <td>{{ e.entry ? (e.entry | date:'hh:mm a') : '--' }}</td>
-              <td>{{ e.exit ? (e.exit | date:'hh:mm a') : '--' }}</td>
+              <td>{{ formatTime(e.entry) }}</td>
+              <td [title]="e.exit ? '' : 'Still inside'">{{ formatTime(e.exit) }}</td>
               <td>{{ formatDwell(e.dwell) }}</td>
             </tr>
           } @empty {
-            <tr>
-              <td colspan="5" class="empty-cell">
-                {{ loading() ? '' : 'No entries for today yet.' }}
-              </td>
-            </tr>
+            @if (!loading()) {
+              <tr>
+                <td colspan="5" class="empty-cell">
+                  <div class="empty-state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                      <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                    <strong>{{ error() ? 'Unable to load crowd entries' : 'No crowd entries found' }}</strong>
+                    <span>{{ error() ? 'Please check your connection and try again.' : 'Visitor entry and exit records for today will appear here.' }}</span>
+                    @if (error()) {
+                      <button type="button" class="retry-inline" (click)="load()">Retry</button>
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
           }
         </tbody>
       </table>
@@ -87,6 +101,7 @@
           class="page-num"
           [class.active]="item === page()"
           [attr.aria-current]="item === page() ? 'page' : null"
+          [disabled]="loading()"
           (click)="go(item)"
         >
           {{ item }}

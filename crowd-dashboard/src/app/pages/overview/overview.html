@@ -103,13 +103,23 @@
         </div>
       </div>
       <div class="ch-line">
-        <app-chart
-          [labels]="occLabels()"
-          [datasets]="[{ label: 'Occupancy', data: occData(), color: '#5c9895', fill: true }]"
-          xLabel="Time"
-          yLabel="Count"
-          [showLiveMarker]="true"
-        />
+        @if (!loading() && !occ().length) {
+          <div class="empty-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 3v18h18" />
+              <path d="M7 15l4-4 4 2 5-6" />
+            </svg>
+            <p>{{ error() ? 'Occupancy chart unavailable.' : 'No occupancy data for today yet.' }}</p>
+          </div>
+        } @else {
+          <app-chart
+            [labels]="occLabels()"
+            [datasets]="[{ label: 'Occupancy', data: occData(), color: '#5c9895', fill: true }]"
+            xLabel="Time"
+            yLabel="Count"
+            [showLiveMarker]="true"
+          />
+        }
       </div>
     </div>
   </section>
@@ -124,15 +134,25 @@
         </div>
 
         <div class="donut-wrap">
-          <app-chart
-            type="doughnut"
-            [labels]="['Male', 'Female']"
-            [datasets]="[{ label: '', data: [demo()?.male ?? 0, demo()?.female ?? 0], color: '#78a7a5|#b5dedc' }]"
-          />
-          <div class="donut-center">
-            <span>Total Crowd</span>
-            <strong>100%</strong>
-          </div>
+          @if (!loading() && !hasDemoTotals()) {
+            <div class="empty-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 3v9l6 3" />
+              </svg>
+              <p>{{ error() ? 'Demographics unavailable.' : 'No demographic data yet.' }}</p>
+            </div>
+          } @else {
+            <app-chart
+              type="doughnut"
+              [labels]="['Male', 'Female']"
+              [datasets]="[{ label: '', data: [demo()?.male ?? 0, demo()?.female ?? 0], color: '#78a7a5|#b5dedc' }]"
+            />
+            <div class="donut-center">
+              <span>Total Crowd</span>
+              <strong>{{ hasDemoTotals() ? '100%' : '0%' }}</strong>
+            </div>
+          }
         </div>
 
         <div class="donut-legend">
@@ -162,15 +182,25 @@
           </div>
         </div>
         <div class="ch-demo">
-          <app-chart
-            [labels]="demoLabels()"
-            [datasets]="[
-              { label: 'Male', data: maleData(), color: '#78a7a5', fill: true },
-              { label: 'Female', data: femaleData(), color: '#b5dedc', fill: true }
-            ]"
-            xLabel="Time"
-            yLabel="Count"
-          />
+          @if (!loading() && !demoSeries().length) {
+            <div class="empty-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 3v18h18" />
+                <path d="M7 14l4-3 4 2 5-5" />
+              </svg>
+              <p>{{ error() ? 'Demographics timeline unavailable.' : 'No demographics trend for today yet.' }}</p>
+            </div>
+          } @else {
+            <app-chart
+              [labels]="demoLabels()"
+              [datasets]="[
+                { label: 'Male', data: maleData(), color: '#78a7a5', fill: true },
+                { label: 'Female', data: femaleData(), color: '#b5dedc', fill: true }
+              ]"
+              xLabel="Time"
+              yLabel="Count"
+            />
+          }
         </div>
       </div>
     </div>

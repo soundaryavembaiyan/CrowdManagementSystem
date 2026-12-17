@@ -8,7 +8,7 @@ import {
   setClassMetadata,
   signal,
   ɵɵdefineInjectable
-} from "./chunk-7Q4S6LA7.js";
+} from "./chunk-MX3NPXBE.js";
 
 // src/app/core/site.service.ts
 var KEY = "cms_site";
@@ -17,17 +17,29 @@ var SiteService = class _SiteService {
   sites = signal([], ...ngDevMode ? [{ debugName: "sites" }] : []);
   selectedId = signal(sessionStorage.getItem(KEY), ...ngDevMode ? [{ debugName: "selectedId" }] : []);
   selected = computed(() => this.sites().find((s) => s.siteId === this.selectedId()) ?? null, ...ngDevMode ? [{ debugName: "selected" }] : []);
+  loading = signal(false, ...ngDevMode ? [{ debugName: "loading" }] : []);
+  error = signal("", ...ngDevMode ? [{ debugName: "error" }] : []);
   load() {
+    this.error.set("");
     if (USE_MOCK) {
       this.sites.set([{ siteId: "MOCK", name: "Sample site", timezone: "Asia/Dubai" }]);
       this.select("MOCK");
       return;
     }
-    this.http.get(`${API_BASE}/api/sites`).subscribe((r) => {
-      const list = Array.isArray(r) ? r : r?.data ?? r?.sites ?? [];
-      this.sites.set(list);
-      if (!list.some((s) => s.siteId === this.selectedId()))
-        this.select(list[0]?.siteId ?? null);
+    this.loading.set(true);
+    this.http.get(`${API_BASE}/api/sites`).subscribe({
+      next: (r) => {
+        const list = Array.isArray(r) ? r : r?.data ?? r?.sites ?? [];
+        this.sites.set(list);
+        this.loading.set(false);
+        if (!list.some((s) => s.siteId === this.selectedId())) {
+          this.select(list[0]?.siteId ?? null);
+        }
+      },
+      error: (e) => {
+        this.loading.set(false);
+        this.error.set(e?.status === 0 ? "Cannot reach the server to load sites. Check your connection." : "Could not load sites.");
+      }
     });
   }
   select(id) {
@@ -52,4 +64,4 @@ var SiteService = class _SiteService {
 export {
   SiteService
 };
-//# sourceMappingURL=chunk-RRIL2V6H.js.map
+//# sourceMappingURL=chunk-5BPRHDYR.js.map

@@ -55,7 +55,7 @@ export class AnalyticsService {
   occupancy(r: Range): Observable<Point[]> {
     if (USE_MOCK) return of(mockSeries(r).map(p => ({ t: p.t, v: p.occ }))).pipe(delay(400));
     return this.post('occupancy', r).pipe(map(x => list(x)
-      .map(p => ({ t: toMs(p.time ?? p.timestamp ?? p.t ?? p.hour ?? p.bucket) ?? 0, v: firstNum(p, ['occupancy', 'count', 'value', 'avg']) }))
+      .map(p => ({ t: toMs(p.utc ?? p.time ?? p.timestamp ?? p.t ?? p.hour ?? p.bucket) ?? 0, v: firstNum(p, ['occupancy', 'count', 'value', 'avg']) }))
       .filter(p => p.t && !isNaN(p.v))));
   }
 
@@ -66,7 +66,7 @@ export class AnalyticsService {
     }
     return this.post('demographics', r).pipe(map(x => {
       const s: DemoPoint[] = list(x.series ?? x.timeseries ?? x).map((p: any) => ({
-        t: toMs(p.time ?? p.timestamp ?? p.t ?? p.hour ?? p.bucket) ?? 0,
+        t: toMs(p.utc ?? p.time ?? p.timestamp ?? p.t ?? p.hour ?? p.bucket) ?? 0,
         male: Number(p.male ?? p.Male ?? 0), female: Number(p.female ?? p.Female ?? 0)
       })).filter((p: DemoPoint) => p.t);
       const d = sumDemo(s);

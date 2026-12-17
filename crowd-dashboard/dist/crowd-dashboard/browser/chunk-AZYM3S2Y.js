@@ -1,7 +1,7 @@
 import {
   AuthService,
   Router
-} from "./chunk-LNUHN45A.js";
+} from "./chunk-4G2IIR6P.js";
 import {
   ApplicationRef,
   ChangeDetectorRef,
@@ -74,7 +74,7 @@ import {
   ɵɵtwoWayBindingSet,
   ɵɵtwoWayListener,
   ɵɵtwoWayProperty
-} from "./chunk-7Q4S6LA7.js";
+} from "./chunk-MX3NPXBE.js";
 
 // node_modules/@angular/forms/fesm2022/forms.mjs
 var BaseControlValueAccessor = class _BaseControlValueAccessor {
@@ -6634,25 +6634,25 @@ var ReactiveFormsModule = class _ReactiveFormsModule {
 })();
 
 // src/app/pages/login/login.ts
-function LoginComponent_Conditional_39_Template(rf, ctx) {
+function LoginComponent_Conditional_36_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275namespaceSVG();
-    \u0275\u0275elementStart(0, "svg", 30);
-    \u0275\u0275element(1, "path", 33)(2, "circle", 34);
+    \u0275\u0275elementStart(0, "svg", 27);
+    \u0275\u0275element(1, "path", 30)(2, "circle", 31);
     \u0275\u0275elementEnd();
   }
 }
-function LoginComponent_Conditional_40_Template(rf, ctx) {
+function LoginComponent_Conditional_37_Template(rf, ctx) {
   if (rf & 1) {
     \u0275\u0275namespaceSVG();
-    \u0275\u0275elementStart(0, "svg", 30);
-    \u0275\u0275element(1, "path", 35)(2, "path", 36)(3, "path", 37)(4, "path", 38);
+    \u0275\u0275elementStart(0, "svg", 27);
+    \u0275\u0275element(1, "path", 32)(2, "path", 33)(3, "path", 34)(4, "path", 35);
     \u0275\u0275elementEnd();
   }
 }
-function LoginComponent_Conditional_41_Template(rf, ctx) {
+function LoginComponent_Conditional_38_Template(rf, ctx) {
   if (rf & 1) {
-    \u0275\u0275elementStart(0, "p", 31);
+    \u0275\u0275elementStart(0, "p", 28);
     \u0275\u0275text(1);
     \u0275\u0275elementEnd();
   }
@@ -6702,7 +6702,7 @@ var LoginComponent = class _LoginComponent {
   static \u0275fac = function LoginComponent_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || _LoginComponent)();
   };
-  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _LoginComponent, selectors: [["app-login"]], decls: 44, vars: 9, consts: [["f", "ngForm"], ["pwInput", ""], [1, "login-page"], ["aria-hidden", "true", 1, "bg-overlay"], [1, "login-container"], [1, "hero-copy"], [1, "sub"], [1, "main"], [1, "auth-panel"], [1, "auth-card"], [1, "card-header"], ["viewBox", "0 0 380 112", "fill", "none", "aria-hidden", "true", "preserveAspectRatio", "none", 1, "mesh"], ["d", "M210 112L265 48L335 76L380 28M265 48L240 0M335 76L370 112M265 48L310 112M210 112L290 15L380 56", "stroke", "rgba(255,255,255,0.12)", "stroke-width", "1"], ["cx", "265", "cy", "48", "r", "2", "fill", "rgba(255,255,255,0.18)"], ["cx", "335", "cy", "76", "r", "2", "fill", "rgba(255,255,255,0.18)"], [1, "brand-logo"], ["viewBox", "0 0 32 32", "fill", "none", "aria-hidden", "true", 1, "mark"], ["d", "M16 3C9.373 3 4 8.02 4 14.21c0 3.07 1.325 5.85 3.475 7.875L7 28l5.19-2.85c1.21.33 2.49.51 3.81.51 6.627 0 12-5.02 12-11.45C28 8.02 22.627 3 16 3Z", "fill", "#ffffff"], ["d", "M11.2 14.3a5.2 5.2 0 0 1 7.6-4.6M13.2 16.5a2.8 2.8 0 0 1 4.1-2.5", "stroke", "#0d4441", "stroke-width", "2.1", "stroke-linecap", "round"], ["cx", "15.8", "cy", "18.2", "r", "1.4", "fill", "#0d4441"], [1, "wordmark"], ["novalidate", "", 1, "card-body", 3, "ngSubmit"], [1, "field"], ["for", "email"], [1, "req"], ["id", "email", "name", "email", "type", "text", "autocomplete", "username", "placeholder", "Enter email or login ID", "required", "", 3, "ngModelChange", "ngModel"], [1, "field", "pw"], ["for", "pw"], ["id", "pw", "name", "pw", "autocomplete", "current-password", "placeholder", "Enter password", "required", "", 3, "ngModelChange", "type", "ngModel"], ["type", "button", 1, "eye-btn", 3, "mousedown", "click"], ["viewBox", "0 0 24 24", "fill", "none", "stroke", "currentColor", "stroke-width", "1.8", "stroke-linecap", "round", "stroke-linejoin", "round", "aria-hidden", "true"], ["role", "alert", 1, "err"], ["type", "submit", 1, "submit-btn", 3, "disabled"], ["d", "M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"], ["cx", "12", "cy", "12", "r", "3"], ["d", "M17.94 17.94A10.94 10.94 0 0 1 12 20c-5 0-9.27-3.11-11-8 1.02-2.86 2.91-5.22 5.3-6.67"], ["d", "M9.9 4.24A10.94 10.94 0 0 1 12 4c5 0 9.27 3.11 11 8a11.05 11.05 0 0 1-4.16 5.56"], ["d", "M14.12 14.12a3 3 0 1 1-4.24-4.24"], ["d", "M1 1l22 22"]], template: function LoginComponent_Template(rf, ctx) {
+  static \u0275cmp = /* @__PURE__ */ \u0275\u0275defineComponent({ type: _LoginComponent, selectors: [["app-login"]], decls: 41, vars: 9, consts: [["f", "ngForm"], ["pwInput", ""], [1, "login-page"], ["aria-hidden", "true", 1, "bg-overlay"], [1, "login-container"], [1, "hero-copy"], [1, "sub"], [1, "main"], [1, "auth-panel"], [1, "auth-card"], [1, "card-header"], ["viewBox", "0 0 380 112", "fill", "none", "aria-hidden", "true", "preserveAspectRatio", "none", 1, "mesh"], ["d", "M210 112L265 48L335 76L380 28M265 48L240 0M335 76L370 112M265 48L310 112M210 112L290 15L380 56", "stroke", "rgba(255,255,255,0.12)", "stroke-width", "1"], ["cx", "265", "cy", "48", "r", "2", "fill", "rgba(255,255,255,0.18)"], ["cx", "335", "cy", "76", "r", "2", "fill", "rgba(255,255,255,0.18)"], [1, "brand-logo"], ["src", "/images/kloudspot-logo.png", "alt", "", "aria-hidden", "true", 1, "mark"], [1, "wordmark"], ["novalidate", "", 1, "card-body", 3, "ngSubmit"], [1, "field"], ["for", "email"], [1, "req"], ["id", "email", "name", "email", "type", "text", "autocomplete", "username", "placeholder", "Enter email or login ID", "required", "", 3, "ngModelChange", "ngModel"], [1, "field", "pw"], ["for", "pw"], ["id", "pw", "name", "pw", "autocomplete", "current-password", "placeholder", "Enter password", "required", "", 3, "ngModelChange", "type", "ngModel"], ["type", "button", 1, "eye-btn", 3, "mousedown", "click"], ["viewBox", "0 0 24 24", "fill", "none", "stroke", "currentColor", "stroke-width", "1.8", "stroke-linecap", "round", "stroke-linejoin", "round", "aria-hidden", "true"], ["role", "alert", 1, "err"], ["type", "submit", 1, "submit-btn", 3, "disabled"], ["d", "M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"], ["cx", "12", "cy", "12", "r", "3"], ["d", "M17.94 17.94A10.94 10.94 0 0 1 12 20c-5 0-9.27-3.11-11-8 1.02-2.86 2.91-5.22 5.3-6.67"], ["d", "M9.9 4.24A10.94 10.94 0 0 1 12 4c5 0 9.27 3.11 11 8a11.05 11.05 0 0 1-4.16 5.56"], ["d", "M14.12 14.12a3 3 0 1 1-4.24-4.24"], ["d", "M1 1l22 22"]], template: function LoginComponent_Template(rf, ctx) {
     if (rf & 1) {
       const _r1 = \u0275\u0275getCurrentView();
       \u0275\u0275elementStart(0, "main", 2);
@@ -6720,61 +6720,57 @@ var LoginComponent = class _LoginComponent {
       \u0275\u0275elementEnd();
       \u0275\u0275namespaceHTML();
       \u0275\u0275elementStart(16, "div", 15);
-      \u0275\u0275namespaceSVG();
-      \u0275\u0275elementStart(17, "svg", 16);
-      \u0275\u0275element(18, "path", 17)(19, "path", 18)(20, "circle", 19);
-      \u0275\u0275elementEnd();
-      \u0275\u0275namespaceHTML();
-      \u0275\u0275elementStart(21, "span", 20);
-      \u0275\u0275text(22, "kloudspot");
+      \u0275\u0275element(17, "img", 16);
+      \u0275\u0275elementStart(18, "span", 17);
+      \u0275\u0275text(19, "kloudspot");
       \u0275\u0275elementEnd()()();
-      \u0275\u0275elementStart(23, "form", 21, 0);
-      \u0275\u0275listener("ngSubmit", function LoginComponent_Template_form_ngSubmit_23_listener() {
+      \u0275\u0275elementStart(20, "form", 18, 0);
+      \u0275\u0275listener("ngSubmit", function LoginComponent_Template_form_ngSubmit_20_listener() {
         \u0275\u0275restoreView(_r1);
         return \u0275\u0275resetView(ctx.submit());
       });
-      \u0275\u0275elementStart(25, "div", 22)(26, "label", 23);
-      \u0275\u0275text(27, "Log In ");
-      \u0275\u0275elementStart(28, "span", 24);
-      \u0275\u0275text(29, "*");
+      \u0275\u0275elementStart(22, "div", 19)(23, "label", 20);
+      \u0275\u0275text(24, "Log In ");
+      \u0275\u0275elementStart(25, "span", 21);
+      \u0275\u0275text(26, "*");
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(30, "input", 25);
-      \u0275\u0275twoWayListener("ngModelChange", function LoginComponent_Template_input_ngModelChange_30_listener($event) {
+      \u0275\u0275elementStart(27, "input", 22);
+      \u0275\u0275twoWayListener("ngModelChange", function LoginComponent_Template_input_ngModelChange_27_listener($event) {
         \u0275\u0275restoreView(_r1);
         \u0275\u0275twoWayBindingSet(ctx.email, $event) || (ctx.email = $event);
         return \u0275\u0275resetView($event);
       });
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(31, "div", 26)(32, "label", 27);
-      \u0275\u0275text(33, "Password ");
-      \u0275\u0275elementStart(34, "span", 24);
-      \u0275\u0275text(35, "*");
+      \u0275\u0275elementStart(28, "div", 23)(29, "label", 24);
+      \u0275\u0275text(30, "Password ");
+      \u0275\u0275elementStart(31, "span", 21);
+      \u0275\u0275text(32, "*");
       \u0275\u0275elementEnd()();
-      \u0275\u0275elementStart(36, "input", 28, 1);
-      \u0275\u0275twoWayListener("ngModelChange", function LoginComponent_Template_input_ngModelChange_36_listener($event) {
+      \u0275\u0275elementStart(33, "input", 25, 1);
+      \u0275\u0275twoWayListener("ngModelChange", function LoginComponent_Template_input_ngModelChange_33_listener($event) {
         \u0275\u0275restoreView(_r1);
         \u0275\u0275twoWayBindingSet(ctx.password, $event) || (ctx.password = $event);
         return \u0275\u0275resetView($event);
       });
       \u0275\u0275elementEnd();
-      \u0275\u0275elementStart(38, "button", 29);
-      \u0275\u0275listener("mousedown", function LoginComponent_Template_button_mousedown_38_listener($event) {
+      \u0275\u0275elementStart(35, "button", 26);
+      \u0275\u0275listener("mousedown", function LoginComponent_Template_button_mousedown_35_listener($event) {
         \u0275\u0275restoreView(_r1);
         return \u0275\u0275resetView($event.preventDefault());
-      })("click", function LoginComponent_Template_button_click_38_listener() {
+      })("click", function LoginComponent_Template_button_click_35_listener() {
         \u0275\u0275restoreView(_r1);
-        const pwInput_r2 = \u0275\u0275reference(37);
+        const pwInput_r2 = \u0275\u0275reference(34);
         return \u0275\u0275resetView(ctx.toggleShow(pwInput_r2));
       });
-      \u0275\u0275conditionalCreate(39, LoginComponent_Conditional_39_Template, 3, 0, ":svg:svg", 30)(40, LoginComponent_Conditional_40_Template, 5, 0, ":svg:svg", 30);
+      \u0275\u0275conditionalCreate(36, LoginComponent_Conditional_36_Template, 3, 0, ":svg:svg", 27)(37, LoginComponent_Conditional_37_Template, 5, 0, ":svg:svg", 27);
       \u0275\u0275elementEnd()();
-      \u0275\u0275conditionalCreate(41, LoginComponent_Conditional_41_Template, 2, 1, "p", 31);
-      \u0275\u0275elementStart(42, "button", 32);
-      \u0275\u0275text(43);
+      \u0275\u0275conditionalCreate(38, LoginComponent_Conditional_38_Template, 2, 1, "p", 28);
+      \u0275\u0275elementStart(39, "button", 29);
+      \u0275\u0275text(40);
       \u0275\u0275elementEnd()()()()()();
     }
     if (rf & 2) {
-      \u0275\u0275advance(30);
+      \u0275\u0275advance(27);
       \u0275\u0275twoWayProperty("ngModel", ctx.email);
       \u0275\u0275advance(6);
       \u0275\u0275property("type", ctx.show() ? "text" : "password");
@@ -6782,15 +6778,15 @@ var LoginComponent = class _LoginComponent {
       \u0275\u0275advance(2);
       \u0275\u0275attribute("aria-pressed", ctx.show())("aria-label", ctx.show() ? "Hide password" : "Show password");
       \u0275\u0275advance();
-      \u0275\u0275conditional(ctx.show() ? 39 : 40);
+      \u0275\u0275conditional(ctx.show() ? 36 : 37);
       \u0275\u0275advance(2);
-      \u0275\u0275conditional(ctx.error() ? 41 : -1);
+      \u0275\u0275conditional(ctx.error() ? 38 : -1);
       \u0275\u0275advance();
       \u0275\u0275property("disabled", ctx.busy());
       \u0275\u0275advance();
       \u0275\u0275textInterpolate1(" ", ctx.busy() ? "Logging in\u2026" : "Login", " ");
     }
-  }, dependencies: [FormsModule, \u0275NgNoValidate, DefaultValueAccessor, NgControlStatus, NgControlStatusGroup, RequiredValidator, NgModel, NgForm], styles: ["\n\n.login-page[_ngcontent-%COMP%] {\n  position: relative;\n  min-height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: #1d2829 url(/images/login-bg.jpg) center/cover no-repeat;\n  padding: 32px clamp(20px, 7vw, 110px);\n  overflow: hidden;\n}\n.bg-overlay[_ngcontent-%COMP%] {\n  position: absolute;\n  inset: 0;\n  background:\n    linear-gradient(\n      90deg,\n      rgba(12, 22, 24, 0.56) 0%,\n      rgba(12, 22, 24, 0.25) 55%,\n      rgba(12, 22, 24, 0.32) 100%);\n  pointer-events: none;\n}\n.login-container[_ngcontent-%COMP%] {\n  position: relative;\n  z-index: 1;\n  width: 100%;\n  max-width: 1220px;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 48px;\n}\n.hero-copy[_ngcontent-%COMP%] {\n  color: #ffffff;\n  max-width: 540px;\n}\n.hero-copy[_ngcontent-%COMP%]   h1[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);\n}\n.hero-copy[_ngcontent-%COMP%]   .sub[_ngcontent-%COMP%] {\n  font-size: clamp(22px, 2.3vw, 30px);\n  font-weight: 500;\n  line-height: 1.25;\n}\n.hero-copy[_ngcontent-%COMP%]   .main[_ngcontent-%COMP%] {\n  font-size: clamp(24px, 2.7vw, 34px);\n  font-weight: 700;\n  line-height: 1.2;\n  letter-spacing: -0.015em;\n}\n.auth-panel[_ngcontent-%COMP%] {\n  flex: 0 0 auto;\n  width: min(370px, 100%);\n}\n.auth-card[_ngcontent-%COMP%] {\n  background: #ffffff;\n  border-radius: 10px;\n  overflow: hidden;\n  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.34);\n}\n.card-header[_ngcontent-%COMP%] {\n  position: relative;\n  height: 108px;\n  background:\n    linear-gradient(\n      135deg,\n      #0b3a3a 0%,\n      #0f4844 65%,\n      #165951 100%);\n  display: grid;\n  place-items: center;\n  overflow: hidden;\n}\n.card-header[_ngcontent-%COMP%]   .mesh[_ngcontent-%COMP%] {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n}\n.brand-logo[_ngcontent-%COMP%] {\n  position: relative;\n  z-index: 1;\n  display: inline-flex;\n  align-items: center;\n  gap: 9px;\n  color: #ffffff;\n}\n.brand-logo[_ngcontent-%COMP%]   .mark[_ngcontent-%COMP%] {\n  width: 28px;\n  height: 28px;\n  flex-shrink: 0;\n}\n.brand-logo[_ngcontent-%COMP%]   .wordmark[_ngcontent-%COMP%] {\n  font-size: 21px;\n  font-weight: 700;\n  letter-spacing: -0.02em;\n  line-height: 1;\n}\n.card-body[_ngcontent-%COMP%] {\n  padding: 28px 24px 26px;\n  display: flex;\n  flex-direction: column;\n  gap: 20px;\n}\n.field[_ngcontent-%COMP%] {\n  position: relative;\n  border: 1px solid #d5d9de;\n  border-radius: 6px;\n  background: #ffffff;\n  transition: border-color 0.15s ease, box-shadow 0.15s ease;\n}\n.field[_ngcontent-%COMP%]:focus-within {\n  border-color: var(--teal);\n  box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.12);\n}\n.field[_ngcontent-%COMP%]   label[_ngcontent-%COMP%] {\n  position: absolute;\n  top: -8px;\n  left: 10px;\n  background: #ffffff;\n  padding: 0 5px;\n  font-size: 11px;\n  font-weight: 500;\n  color: #6b7280;\n  line-height: 1.2;\n  pointer-events: none;\n}\n.field[_ngcontent-%COMP%]   label[_ngcontent-%COMP%]   .req[_ngcontent-%COMP%] {\n  color: #6b7280;\n}\n.field[_ngcontent-%COMP%]   input[_ngcontent-%COMP%] {\n  width: 100%;\n  border: 0;\n  outline: none;\n  background: transparent;\n  padding: 12px 14px;\n  font: inherit;\n  font-size: 14px;\n  font-weight: 500;\n  line-height: 1.4;\n  color: #111827;\n}\n.field[_ngcontent-%COMP%]   input[_ngcontent-%COMP%]::placeholder {\n  color: #9ca3af;\n  font-weight: 400;\n}\n.field[_ngcontent-%COMP%]   input[_ngcontent-%COMP%]::-ms-reveal, \n.field[_ngcontent-%COMP%]   input[_ngcontent-%COMP%]::-ms-clear {\n  display: none;\n}\n.field.pw[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n}\n.field.pw[_ngcontent-%COMP%]   input[_ngcontent-%COMP%] {\n  padding-right: 44px;\n}\n.field.pw[_ngcontent-%COMP%]   .eye-btn[_ngcontent-%COMP%] {\n  position: absolute;\n  right: 8px;\n  top: 50%;\n  transform: translateY(-50%);\n  z-index: 2;\n  width: 32px;\n  height: 32px;\n  padding: 0;\n  display: grid;\n  place-items: center;\n  border: 0;\n  background: transparent;\n  color: #374151;\n  border-radius: 6px;\n  cursor: pointer;\n}\n.field.pw[_ngcontent-%COMP%]   .eye-btn[_ngcontent-%COMP%]:hover {\n  background: #f3f4f6;\n  color: #111827;\n}\n.field.pw[_ngcontent-%COMP%]   .eye-btn[_ngcontent-%COMP%]:focus-visible {\n  outline: 2px solid var(--teal);\n  outline-offset: 1px;\n}\n.field.pw[_ngcontent-%COMP%]   .eye-btn[_ngcontent-%COMP%]   svg[_ngcontent-%COMP%] {\n  width: 18px;\n  height: 18px;\n  pointer-events: none;\n}\n.err[_ngcontent-%COMP%] {\n  margin: -8px 0 0;\n  font-size: 12.5px;\n  color: var(--red);\n  font-weight: 500;\n}\n.submit-btn[_ngcontent-%COMP%] {\n  margin-top: 2px;\n  height: 44px;\n  width: 100%;\n  border: 0;\n  border-radius: 6px;\n  background: var(--teal);\n  color: #ffffff;\n  font-size: 15px;\n  font-weight: 600;\n  transition: background-color 0.15s ease, opacity 0.15s ease;\n}\n.submit-btn[_ngcontent-%COMP%]:hover:not(:disabled) {\n  background: var(--teal-dark);\n}\n.submit-btn[_ngcontent-%COMP%]:disabled {\n  opacity: 0.65;\n  cursor: not-allowed;\n}\n@media (max-width: 900px) {\n  .login-page[_ngcontent-%COMP%] {\n    padding: 28px 18px;\n  }\n  .login-container[_ngcontent-%COMP%] {\n    flex-direction: column;\n    justify-content: center;\n    text-align: center;\n    gap: 28px;\n  }\n  .hero-copy[_ngcontent-%COMP%] {\n    max-width: 100%;\n  }\n  .auth-panel[_ngcontent-%COMP%] {\n    width: min(380px, 100%);\n  }\n}\n/*# sourceMappingURL=login.css.map */"] });
+  }, dependencies: [FormsModule, \u0275NgNoValidate, DefaultValueAccessor, NgControlStatus, NgControlStatusGroup, RequiredValidator, NgModel, NgForm], styles: ["\n\n.login-page[_ngcontent-%COMP%] {\n  position: relative;\n  min-height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: #1d2829 url(/images/login-bg.jpg) center/cover no-repeat;\n  padding: 32px clamp(20px, 7vw, 110px);\n  overflow: hidden;\n}\n.bg-overlay[_ngcontent-%COMP%] {\n  position: absolute;\n  inset: 0;\n  background:\n    linear-gradient(\n      90deg,\n      rgba(12, 22, 24, 0.56) 0%,\n      rgba(12, 22, 24, 0.25) 55%,\n      rgba(12, 22, 24, 0.32) 100%);\n  pointer-events: none;\n}\n.login-container[_ngcontent-%COMP%] {\n  position: relative;\n  z-index: 1;\n  width: 100%;\n  max-width: 1220px;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 48px;\n}\n.hero-copy[_ngcontent-%COMP%] {\n  color: #ffffff;\n  max-width: 540px;\n}\n.hero-copy[_ngcontent-%COMP%]   h1[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);\n}\n.hero-copy[_ngcontent-%COMP%]   .sub[_ngcontent-%COMP%] {\n  font-size: clamp(22px, 2.3vw, 30px);\n  font-weight: 500;\n  line-height: 1.25;\n}\n.hero-copy[_ngcontent-%COMP%]   .main[_ngcontent-%COMP%] {\n  font-size: clamp(24px, 2.7vw, 34px);\n  font-weight: 700;\n  line-height: 1.2;\n  letter-spacing: -0.015em;\n}\n.auth-panel[_ngcontent-%COMP%] {\n  flex: 0 0 auto;\n  width: min(370px, 100%);\n}\n.auth-card[_ngcontent-%COMP%] {\n  background: #ffffff;\n  border-radius: 10px;\n  overflow: hidden;\n  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.34);\n}\n.card-header[_ngcontent-%COMP%] {\n  position: relative;\n  height: 108px;\n  background:\n    linear-gradient(\n      135deg,\n      #0b3a3a 0%,\n      #0f4844 65%,\n      #165951 100%);\n  display: grid;\n  place-items: center;\n  overflow: hidden;\n}\n.card-header[_ngcontent-%COMP%]   .mesh[_ngcontent-%COMP%] {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n}\n.brand-logo[_ngcontent-%COMP%] {\n  position: relative;\n  z-index: 1;\n  display: inline-flex;\n  align-items: center;\n  gap: 9px;\n  color: #ffffff;\n}\n.brand-logo[_ngcontent-%COMP%]   .mark[_ngcontent-%COMP%] {\n  width: 28px;\n  height: 32px;\n  object-fit: contain;\n  flex-shrink: 0;\n}\n.brand-logo[_ngcontent-%COMP%]   .wordmark[_ngcontent-%COMP%] {\n  font-size: 21px;\n  font-weight: 700;\n  letter-spacing: -0.02em;\n  line-height: 1;\n}\n.card-body[_ngcontent-%COMP%] {\n  padding: 28px 24px 26px;\n  display: flex;\n  flex-direction: column;\n  gap: 20px;\n}\n.field[_ngcontent-%COMP%] {\n  position: relative;\n  border: 1px solid #d5d9de;\n  border-radius: 6px;\n  background: #ffffff;\n  transition: border-color 0.15s ease, box-shadow 0.15s ease;\n}\n.field[_ngcontent-%COMP%]:focus-within {\n  border-color: var(--teal);\n  box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.12);\n}\n.field[_ngcontent-%COMP%]   label[_ngcontent-%COMP%] {\n  position: absolute;\n  top: -8px;\n  left: 10px;\n  background: #ffffff;\n  padding: 0 5px;\n  font-size: 11px;\n  font-weight: 500;\n  color: #6b7280;\n  line-height: 1.2;\n  pointer-events: none;\n}\n.field[_ngcontent-%COMP%]   label[_ngcontent-%COMP%]   .req[_ngcontent-%COMP%] {\n  color: #6b7280;\n}\n.field[_ngcontent-%COMP%]   input[_ngcontent-%COMP%] {\n  width: 100%;\n  border: 0;\n  outline: none;\n  background: transparent;\n  padding: 12px 14px;\n  font: inherit;\n  font-size: 14px;\n  font-weight: 500;\n  line-height: 1.4;\n  color: #111827;\n}\n.field[_ngcontent-%COMP%]   input[_ngcontent-%COMP%]::placeholder {\n  color: #9ca3af;\n  font-weight: 400;\n}\n.field[_ngcontent-%COMP%]   input[_ngcontent-%COMP%]::-ms-reveal, \n.field[_ngcontent-%COMP%]   input[_ngcontent-%COMP%]::-ms-clear {\n  display: none;\n}\n.field.pw[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n}\n.field.pw[_ngcontent-%COMP%]   input[_ngcontent-%COMP%] {\n  padding-right: 44px;\n}\n.field.pw[_ngcontent-%COMP%]   .eye-btn[_ngcontent-%COMP%] {\n  position: absolute;\n  right: 8px;\n  top: 50%;\n  transform: translateY(-50%);\n  z-index: 2;\n  width: 32px;\n  height: 32px;\n  padding: 0;\n  display: grid;\n  place-items: center;\n  border: 0;\n  background: transparent;\n  color: #374151;\n  border-radius: 6px;\n  cursor: pointer;\n}\n.field.pw[_ngcontent-%COMP%]   .eye-btn[_ngcontent-%COMP%]:hover {\n  background: #f3f4f6;\n  color: #111827;\n}\n.field.pw[_ngcontent-%COMP%]   .eye-btn[_ngcontent-%COMP%]:focus-visible {\n  outline: 2px solid var(--teal);\n  outline-offset: 1px;\n}\n.field.pw[_ngcontent-%COMP%]   .eye-btn[_ngcontent-%COMP%]   svg[_ngcontent-%COMP%] {\n  width: 18px;\n  height: 18px;\n  pointer-events: none;\n}\n.err[_ngcontent-%COMP%] {\n  margin: -8px 0 0;\n  font-size: 12.5px;\n  color: var(--red);\n  font-weight: 500;\n}\n.submit-btn[_ngcontent-%COMP%] {\n  margin-top: 2px;\n  height: 44px;\n  width: 100%;\n  border: 0;\n  border-radius: 6px;\n  background: var(--teal);\n  color: #ffffff;\n  font-size: 15px;\n  font-weight: 600;\n  transition: background-color 0.15s ease, opacity 0.15s ease;\n}\n.submit-btn[_ngcontent-%COMP%]:hover:not(:disabled) {\n  background: var(--teal-dark);\n}\n.submit-btn[_ngcontent-%COMP%]:disabled {\n  opacity: 0.65;\n  cursor: not-allowed;\n}\n@media (max-width: 900px) {\n  .login-page[_ngcontent-%COMP%] {\n    padding: 28px 18px;\n  }\n  .login-container[_ngcontent-%COMP%] {\n    flex-direction: column;\n    justify-content: center;\n    text-align: center;\n    gap: 28px;\n  }\n  .hero-copy[_ngcontent-%COMP%] {\n    max-width: 100%;\n  }\n  .auth-panel[_ngcontent-%COMP%] {\n    width: min(380px, 100%);\n  }\n}\n/*# sourceMappingURL=login.css.map */"] });
 };
 (() => {
   (typeof ngDevMode === "undefined" || ngDevMode) && setClassMetadata(LoginComponent, [{
@@ -6815,11 +6811,7 @@ var LoginComponent = class _LoginComponent {
             <circle cx="335" cy="76" r="2" fill="rgba(255,255,255,0.18)" />
           </svg>
           <div class="brand-logo">
-            <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <path d="M16 3C9.373 3 4 8.02 4 14.21c0 3.07 1.325 5.85 3.475 7.875L7 28l5.19-2.85c1.21.33 2.49.51 3.81.51 6.627 0 12-5.02 12-11.45C28 8.02 22.627 3 16 3Z" fill="#ffffff" />
-              <path d="M11.2 14.3a5.2 5.2 0 0 1 7.6-4.6M13.2 16.5a2.8 2.8 0 0 1 4.1-2.5" stroke="#0d4441" stroke-width="2.1" stroke-linecap="round" />
-              <circle cx="15.8" cy="18.2" r="1.4" fill="#0d4441" />
-            </svg>
+            <img class="mark" src="/images/kloudspot-logo.png" alt="" aria-hidden="true" />
             <span class="wordmark">kloudspot</span>
           </div>
         </div>
@@ -6886,7 +6878,7 @@ var LoginComponent = class _LoginComponent {
     </section>
   </div>
 </main>
-`, styles: ["/* src/app/pages/login/login.scss */\n.login-page {\n  position: relative;\n  min-height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: #1d2829 url(/images/login-bg.jpg) center/cover no-repeat;\n  padding: 32px clamp(20px, 7vw, 110px);\n  overflow: hidden;\n}\n.bg-overlay {\n  position: absolute;\n  inset: 0;\n  background:\n    linear-gradient(\n      90deg,\n      rgba(12, 22, 24, 0.56) 0%,\n      rgba(12, 22, 24, 0.25) 55%,\n      rgba(12, 22, 24, 0.32) 100%);\n  pointer-events: none;\n}\n.login-container {\n  position: relative;\n  z-index: 1;\n  width: 100%;\n  max-width: 1220px;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 48px;\n}\n.hero-copy {\n  color: #ffffff;\n  max-width: 540px;\n}\n.hero-copy h1 {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);\n}\n.hero-copy .sub {\n  font-size: clamp(22px, 2.3vw, 30px);\n  font-weight: 500;\n  line-height: 1.25;\n}\n.hero-copy .main {\n  font-size: clamp(24px, 2.7vw, 34px);\n  font-weight: 700;\n  line-height: 1.2;\n  letter-spacing: -0.015em;\n}\n.auth-panel {\n  flex: 0 0 auto;\n  width: min(370px, 100%);\n}\n.auth-card {\n  background: #ffffff;\n  border-radius: 10px;\n  overflow: hidden;\n  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.34);\n}\n.card-header {\n  position: relative;\n  height: 108px;\n  background:\n    linear-gradient(\n      135deg,\n      #0b3a3a 0%,\n      #0f4844 65%,\n      #165951 100%);\n  display: grid;\n  place-items: center;\n  overflow: hidden;\n}\n.card-header .mesh {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n}\n.brand-logo {\n  position: relative;\n  z-index: 1;\n  display: inline-flex;\n  align-items: center;\n  gap: 9px;\n  color: #ffffff;\n}\n.brand-logo .mark {\n  width: 28px;\n  height: 28px;\n  flex-shrink: 0;\n}\n.brand-logo .wordmark {\n  font-size: 21px;\n  font-weight: 700;\n  letter-spacing: -0.02em;\n  line-height: 1;\n}\n.card-body {\n  padding: 28px 24px 26px;\n  display: flex;\n  flex-direction: column;\n  gap: 20px;\n}\n.field {\n  position: relative;\n  border: 1px solid #d5d9de;\n  border-radius: 6px;\n  background: #ffffff;\n  transition: border-color 0.15s ease, box-shadow 0.15s ease;\n}\n.field:focus-within {\n  border-color: var(--teal);\n  box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.12);\n}\n.field label {\n  position: absolute;\n  top: -8px;\n  left: 10px;\n  background: #ffffff;\n  padding: 0 5px;\n  font-size: 11px;\n  font-weight: 500;\n  color: #6b7280;\n  line-height: 1.2;\n  pointer-events: none;\n}\n.field label .req {\n  color: #6b7280;\n}\n.field input {\n  width: 100%;\n  border: 0;\n  outline: none;\n  background: transparent;\n  padding: 12px 14px;\n  font: inherit;\n  font-size: 14px;\n  font-weight: 500;\n  line-height: 1.4;\n  color: #111827;\n}\n.field input::placeholder {\n  color: #9ca3af;\n  font-weight: 400;\n}\n.field input::-ms-reveal,\n.field input::-ms-clear {\n  display: none;\n}\n.field.pw {\n  display: flex;\n  align-items: center;\n}\n.field.pw input {\n  padding-right: 44px;\n}\n.field.pw .eye-btn {\n  position: absolute;\n  right: 8px;\n  top: 50%;\n  transform: translateY(-50%);\n  z-index: 2;\n  width: 32px;\n  height: 32px;\n  padding: 0;\n  display: grid;\n  place-items: center;\n  border: 0;\n  background: transparent;\n  color: #374151;\n  border-radius: 6px;\n  cursor: pointer;\n}\n.field.pw .eye-btn:hover {\n  background: #f3f4f6;\n  color: #111827;\n}\n.field.pw .eye-btn:focus-visible {\n  outline: 2px solid var(--teal);\n  outline-offset: 1px;\n}\n.field.pw .eye-btn svg {\n  width: 18px;\n  height: 18px;\n  pointer-events: none;\n}\n.err {\n  margin: -8px 0 0;\n  font-size: 12.5px;\n  color: var(--red);\n  font-weight: 500;\n}\n.submit-btn {\n  margin-top: 2px;\n  height: 44px;\n  width: 100%;\n  border: 0;\n  border-radius: 6px;\n  background: var(--teal);\n  color: #ffffff;\n  font-size: 15px;\n  font-weight: 600;\n  transition: background-color 0.15s ease, opacity 0.15s ease;\n}\n.submit-btn:hover:not(:disabled) {\n  background: var(--teal-dark);\n}\n.submit-btn:disabled {\n  opacity: 0.65;\n  cursor: not-allowed;\n}\n@media (max-width: 900px) {\n  .login-page {\n    padding: 28px 18px;\n  }\n  .login-container {\n    flex-direction: column;\n    justify-content: center;\n    text-align: center;\n    gap: 28px;\n  }\n  .hero-copy {\n    max-width: 100%;\n  }\n  .auth-panel {\n    width: min(380px, 100%);\n  }\n}\n/*# sourceMappingURL=login.css.map */\n"] }]
+`, styles: ["/* src/app/pages/login/login.scss */\n.login-page {\n  position: relative;\n  min-height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: #1d2829 url(/images/login-bg.jpg) center/cover no-repeat;\n  padding: 32px clamp(20px, 7vw, 110px);\n  overflow: hidden;\n}\n.bg-overlay {\n  position: absolute;\n  inset: 0;\n  background:\n    linear-gradient(\n      90deg,\n      rgba(12, 22, 24, 0.56) 0%,\n      rgba(12, 22, 24, 0.25) 55%,\n      rgba(12, 22, 24, 0.32) 100%);\n  pointer-events: none;\n}\n.login-container {\n  position: relative;\n  z-index: 1;\n  width: 100%;\n  max-width: 1220px;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 48px;\n}\n.hero-copy {\n  color: #ffffff;\n  max-width: 540px;\n}\n.hero-copy h1 {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);\n}\n.hero-copy .sub {\n  font-size: clamp(22px, 2.3vw, 30px);\n  font-weight: 500;\n  line-height: 1.25;\n}\n.hero-copy .main {\n  font-size: clamp(24px, 2.7vw, 34px);\n  font-weight: 700;\n  line-height: 1.2;\n  letter-spacing: -0.015em;\n}\n.auth-panel {\n  flex: 0 0 auto;\n  width: min(370px, 100%);\n}\n.auth-card {\n  background: #ffffff;\n  border-radius: 10px;\n  overflow: hidden;\n  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.34);\n}\n.card-header {\n  position: relative;\n  height: 108px;\n  background:\n    linear-gradient(\n      135deg,\n      #0b3a3a 0%,\n      #0f4844 65%,\n      #165951 100%);\n  display: grid;\n  place-items: center;\n  overflow: hidden;\n}\n.card-header .mesh {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n}\n.brand-logo {\n  position: relative;\n  z-index: 1;\n  display: inline-flex;\n  align-items: center;\n  gap: 9px;\n  color: #ffffff;\n}\n.brand-logo .mark {\n  width: 28px;\n  height: 32px;\n  object-fit: contain;\n  flex-shrink: 0;\n}\n.brand-logo .wordmark {\n  font-size: 21px;\n  font-weight: 700;\n  letter-spacing: -0.02em;\n  line-height: 1;\n}\n.card-body {\n  padding: 28px 24px 26px;\n  display: flex;\n  flex-direction: column;\n  gap: 20px;\n}\n.field {\n  position: relative;\n  border: 1px solid #d5d9de;\n  border-radius: 6px;\n  background: #ffffff;\n  transition: border-color 0.15s ease, box-shadow 0.15s ease;\n}\n.field:focus-within {\n  border-color: var(--teal);\n  box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.12);\n}\n.field label {\n  position: absolute;\n  top: -8px;\n  left: 10px;\n  background: #ffffff;\n  padding: 0 5px;\n  font-size: 11px;\n  font-weight: 500;\n  color: #6b7280;\n  line-height: 1.2;\n  pointer-events: none;\n}\n.field label .req {\n  color: #6b7280;\n}\n.field input {\n  width: 100%;\n  border: 0;\n  outline: none;\n  background: transparent;\n  padding: 12px 14px;\n  font: inherit;\n  font-size: 14px;\n  font-weight: 500;\n  line-height: 1.4;\n  color: #111827;\n}\n.field input::placeholder {\n  color: #9ca3af;\n  font-weight: 400;\n}\n.field input::-ms-reveal,\n.field input::-ms-clear {\n  display: none;\n}\n.field.pw {\n  display: flex;\n  align-items: center;\n}\n.field.pw input {\n  padding-right: 44px;\n}\n.field.pw .eye-btn {\n  position: absolute;\n  right: 8px;\n  top: 50%;\n  transform: translateY(-50%);\n  z-index: 2;\n  width: 32px;\n  height: 32px;\n  padding: 0;\n  display: grid;\n  place-items: center;\n  border: 0;\n  background: transparent;\n  color: #374151;\n  border-radius: 6px;\n  cursor: pointer;\n}\n.field.pw .eye-btn:hover {\n  background: #f3f4f6;\n  color: #111827;\n}\n.field.pw .eye-btn:focus-visible {\n  outline: 2px solid var(--teal);\n  outline-offset: 1px;\n}\n.field.pw .eye-btn svg {\n  width: 18px;\n  height: 18px;\n  pointer-events: none;\n}\n.err {\n  margin: -8px 0 0;\n  font-size: 12.5px;\n  color: var(--red);\n  font-weight: 500;\n}\n.submit-btn {\n  margin-top: 2px;\n  height: 44px;\n  width: 100%;\n  border: 0;\n  border-radius: 6px;\n  background: var(--teal);\n  color: #ffffff;\n  font-size: 15px;\n  font-weight: 600;\n  transition: background-color 0.15s ease, opacity 0.15s ease;\n}\n.submit-btn:hover:not(:disabled) {\n  background: var(--teal-dark);\n}\n.submit-btn:disabled {\n  opacity: 0.65;\n  cursor: not-allowed;\n}\n@media (max-width: 900px) {\n  .login-page {\n    padding: 28px 18px;\n  }\n  .login-container {\n    flex-direction: column;\n    justify-content: center;\n    text-align: center;\n    gap: 28px;\n  }\n  .hero-copy {\n    max-width: 100%;\n  }\n  .auth-panel {\n    width: min(380px, 100%);\n  }\n}\n/*# sourceMappingURL=login.css.map */\n"] }]
   }], null, null);
 })();
 (() => {
@@ -6895,4 +6887,4 @@ var LoginComponent = class _LoginComponent {
 export {
   LoginComponent
 };
-//# sourceMappingURL=chunk-4S4KIS7W.js.map
+//# sourceMappingURL=chunk-AZYM3S2Y.js.map

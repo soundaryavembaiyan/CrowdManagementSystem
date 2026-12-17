@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
@@ -36,6 +36,17 @@ export class ShellComponent implements OnInit, OnDestroy {
       this.mobileOpen.update(v => !v);
     } else {
       this.collapsed.update(v => !v);
+    }
+  }
+
+  private el = inject(ElementRef<HTMLElement>);
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent) {
+    if (!this.alertsOpen()) return;
+    const bell = this.el.nativeElement.querySelector('.bell-wrap');
+    if (bell && !bell.contains(event.target as Node)) {
+      this.alertsOpen.set(false);
     }
   }
 

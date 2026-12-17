@@ -120,7 +120,7 @@ export class ChartComponent implements OnDestroy {
           animation: false,
           cutout: doughnut ? '72%' : undefined,
           layout: {
-            padding: showLiveMarker ? { top: 6, right: 14 } : { top: 4, right: 8 }
+            padding: showLiveMarker ? { top: 6, right: 16 } : { top: 4, right: 8 }
           },
           plugins: {
             legend: { display: showLegend, position: 'bottom' },
